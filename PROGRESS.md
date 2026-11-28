@@ -18,7 +18,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 0     | Project setup            | Done        | 28/11/2026   |
 | 1     | Content model            | Done        | 28/11/2026   |
 | 2     | Core pages               | Done        | 28/11/2026   |
-| 3     | Categories and tags      | Not started |              |
+| 3     | Categories and tags      | Done        | 28/11/2026   |
 | 4     | Design and usability     | Not started |              |
 | 5     | SEO                      | Not started |              |
 | 6     | Quality checks           | Not started |              |
@@ -61,10 +61,10 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 3: Categories and tags
 
-- [ ] `src/pages/category/[category].astro`
-- [ ] `src/pages/tag/[tag].astro`
-- [ ] Category and tag links on article pages
-- [ ] Category links in the header
+- [x] `src/pages/category/[category].astro`
+- [x] `src/pages/tag/[tag].astro`
+- [x] Category and tag links on article pages
+- [x] Category links in the header
 
 **Done when:** every category and tag link opens a page with the correct articles.
 
@@ -142,3 +142,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                     | Commit and push | None     |
 | 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build | Start Phase 2   | None     |
 | 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden      | Start Phase 3   | None     |
+| 2026-11-28 | 3        | Category and tag pages and links added                                   | Start Phase 4   | None     |

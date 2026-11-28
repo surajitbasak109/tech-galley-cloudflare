@@ -1,8 +1,9 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedNews } from '../../lib/news';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CATEGORY_LABELS } from '@/lib/categories';
+import { getPublishedNews } from '@/lib/news';
 
 export const getStaticPaths = (async () => {
   const articles = await getPublishedNews();
@@ -15,7 +16,7 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { article } = Astro.props;
-const { title, summary, date, source } = article.data;
+const { title, summary, date, source, category, tags } = article.data;
 const { Content } = await render(article);
 const displayDate = date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 ---
@@ -24,6 +25,12 @@ const displayDate = date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZo
   <article>
     <h1>{title}</h1>
     <p><time datetime={date.toISOString()}>{displayDate}</time></p>
+    <p>Category: <a href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a></p>
+    {tags.length > 0 && (
+      <ul aria-label="Tags">
+        {tags.map((tag) => <li><a href={`/tag/${tag}/`}>{tag}</a></li>)}
+      </ul>
+    )}
     <Content />
     <p><a href={source}>Read the original source</a></p>
   </article>

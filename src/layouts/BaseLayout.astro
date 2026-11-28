@@ -1,4 +1,6 @@
 ---
+import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
+
 interface Props {
   title: string;
   description: string;
@@ -20,6 +22,9 @@ const { title, description } = Astro.props;
     <header>
       <nav aria-label="Main">
         <a href="/">TechGalley</a>
+        {CATEGORIES.map((category) => (
+          <a href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a>
+        ))}
         <a href="/about/">About</a>
       </nav>
     </header>

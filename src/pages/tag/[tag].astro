@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ArticleList from '@/components/ArticleList.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedNews } from '@/lib/news';
+
+export const getStaticPaths = (async () => {
+  const all = await getPublishedNews();
+  const tags = [...new Set(all.flatMap((article) => article.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { articles: all.filter((article) => article.data.tags.includes(tag)) },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { tag } = Astro.params;
+const { articles } = Astro.props;
+---
+
+<BaseLayout title={`Tag: ${tag} | TechGalley`} description={`TechGalley articles tagged ${tag}.`}>
+  <h1>Tag: {tag}</h1>
+  <ArticleList articles={articles} />
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  articles: CollectionEntry<'news'>[];
+}
+
+const { articles } = Astro.props;
+---
+
+{articles.length === 0 ? (
+  <p>No articles yet.</p>
+) : (
+  <ul>
+    {articles.map((article) => (
+      <li><a href={`/news/${article.id}/`}>{article.data.title}</a></li>
+    ))}
+  </ul>
+)}
