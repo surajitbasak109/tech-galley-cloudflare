@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://techgalley.example/sitemap-index.xml
+Sitemap: https://tech-galley.surajitbasak109.workers.dev/sitemap-index.xml

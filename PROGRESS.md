@@ -115,7 +115,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [ ] Output directory: `dist`
 - [ ] Set the `NODE_VERSION` environment variable to match `.nvmrc`
 - [ ] Deploy
-- [ ] Update `site` and `robots.txt` with the assigned `*.pages.dev` URL, then push
+- [ ] Update `site` and `robots.txt` with the production URL listed in README.md, then push
 - [ ] Push a test branch and check its preview deployment
 - [ ] Optional: connect a custom domain (paid registration), then update both URLs again
 
@@ -145,3 +145,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 3        | Category and tag pages and links added                                   | Start Phase 4   | None     |
 | 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px | Start Phase 5 | None |
 | 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None |
+| 2026-11-28 | 5 | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview | Start Phase 6 | None |

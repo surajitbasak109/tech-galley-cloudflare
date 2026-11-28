@@ -6,8 +6,7 @@ import sitemap from '@astrojs/sitemap';
 const outDir = './dist/';
 
 export default defineConfig({
-  // Replace this reserved hostname and the matching robots.txt URL before deployment.
-  site: 'https://techgalley.example',
+  site: 'https://tech-galley.surajitbasak109.workers.dev',
   outDir,
   integrations: [
     sitemap({

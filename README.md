@@ -1,4 +1,6 @@
-# Astro Starter Kit: Minimal
+# TechGalley
+
+Production site: [tech-galley.surajitbasak109.workers.dev](https://tech-galley.surajitbasak109.workers.dev/)
 
 ```sh
 npm create astro@latest -- --template minimal

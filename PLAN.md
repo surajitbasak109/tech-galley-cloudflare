@@ -124,7 +124,7 @@ Dashboard labels can change, so follow the closest match.
 - Output directory: `dist`
 - Set the `NODE_VERSION` environment variable to match `.nvmrc`
 - Deploy
-- Update `site` and `robots.txt` with the assigned `*.pages.dev` URL, then push
+- Update `site` and `robots.txt` with the production URL listed in README.md, then push
 - Push a test branch and check its preview deployment
 - Optional: connect a custom domain (paid registration), then update both URLs again
 
