@@ -4,7 +4,7 @@ export const CATEGORIES = [
   "computing",
   "mobile",
   "social-media",
-  "transportation-evs",
+  "evs-transportation",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -15,5 +15,5 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   computing: "Computing",
   mobile: "Mobile",
   "social-media": "Social Media",
-  "transportation-evs": "EVs & Transportation",
+  "evs-transportation": "EVs & Transportation",
 };

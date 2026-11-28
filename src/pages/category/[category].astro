@@ -19,6 +19,11 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { label, articles } = Astro.props;
+const eagerCount = ["ai", "apps", "computing"].includes(
+  Astro.params.category ?? "",
+)
+  ? 4
+  : 0;
 ---
 
 <BaseLayout
@@ -27,6 +32,6 @@ const { label, articles } = Astro.props;
 >
   <main class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
     <h1>{label}</h1>
-    <ArticleList articles={articles} />
+    <ArticleList articles={articles} eagerCount={eagerCount} />
   </main>
 </BaseLayout>

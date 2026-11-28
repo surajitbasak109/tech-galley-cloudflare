@@ -1,5 +1,6 @@
 ---
 import ArticleList from "@/components/ArticleList.astro";
+import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
 import { getPublishedNews } from "@/lib/news";
@@ -46,13 +47,15 @@ const categorySections = CATEGORIES.map((category) => ({
                 tabindex="-1"
                 aria-hidden="true"
               >
-                <img
+                <Image
                   class="block aspect-43/24 h-auto w-full object-cover"
                   src={featuredArticle.data.image}
                   alt=""
                   width="1376"
                   height="768"
+                  loading="eager"
                   fetchpriority="high"
+                  decoding="async"
                 />
               </a>
               <div class="top-[.6rem] absolute max-w-[92%] flex left-[-.2rem]">
@@ -98,7 +101,11 @@ const categorySections = CATEGORIES.map((category) => ({
           data-category-section
           aria-labelledby={`category-${category}`}
         >
-          <ArticleList articles={articles} initialCount={5} />
+          <ArticleList
+            articles={articles}
+            initialCount={5}
+            eagerCount={category === "ai" ? 3 : 0}
+          />
         </section>
       ))}
     </div>

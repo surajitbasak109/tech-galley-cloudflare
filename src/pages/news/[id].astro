@@ -50,7 +50,6 @@ const displayDate = date.toLocaleDateString("en-GB", {
   />
   <main
     id="main"
-    role="main"
     class="[background:var(--color-surface-page)]! flex gap-[6.4rem] max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden mx-auto"
     data-post-type="article"
   >
@@ -119,7 +118,9 @@ const displayDate = date.toLocaleDateString("en-GB", {
               alt={imageAlt}
               width="1376"
               height="768"
+              loading="eager"
               fetchpriority="high"
+              decoding="async"
               class="w-full h-full block aspect-video border-none"
             />
           )}

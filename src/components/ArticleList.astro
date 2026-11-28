@@ -7,9 +7,10 @@ import type { CollectionEntry } from "astro:content";
 interface Props {
   articles: CollectionEntry<"news">[];
   initialCount?: number;
+  eagerCount?: number;
 }
 
-const { articles, initialCount = articles.length } = Astro.props;
+const { articles, initialCount = articles.length, eagerCount = 0 } = Astro.props;
 ---
 
 {articles.length === 0 ? (
@@ -39,7 +40,7 @@ const { articles, initialCount = articles.length } = Astro.props;
                       alt=""
                       width="1376"
                       height="768"
-                      loading={index === 0 ? "eager" : "lazy"}
+                      loading={index < eagerCount ? "eager" : "lazy"}
                       decoding="async"
                     />
                   </a>
