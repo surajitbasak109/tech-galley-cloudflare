@@ -3,7 +3,7 @@ title: "Flipkart names interim leaders as Kalyan Krishnamurthy steps down"
 date: 2026-11-27
 summary: "Flipkart moves to interim leadership as Kalyan Krishnamurthy steps down amid losses, a delayed IPO, and senior exits."
 source: "https://corporate.walmart.com/news/2026/11/kalyan-krishnamurthy-to-leave-flipkart"
-category: "web"
+category: "computing"
 tags:
   [
     "flipkart",

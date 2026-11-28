@@ -3,7 +3,7 @@ title: ""
 date: 2026-11-28
 summary: ""
 source: "https://example.com/original"
-category: "web"
+category: "ai"
 tags: ["javascript"]
 draft: true
 ---

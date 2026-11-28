@@ -3,7 +3,7 @@ title: "GitHub previews issue statuses and repository boards"
 date: 2026-11-27
 summary: "GitHub's public preview adds issue statuses and repository boards, with automatic updates and API and MCP support."
 source: "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/"
-category: "devtools"
+category: "apps"
 tags: ["development", "engineering", "github"]
 image: "/media/images/github-issue-statuses-repository-boards.webp"
 imageAlt: "GitHub previews issue statuses and repository boards"

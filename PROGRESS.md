@@ -39,7 +39,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 - [x] Create `src/content.config.ts`
 - [x] Define `title`, `date`, `summary`, `source`, `category`, `tags`, `draft`
-- [x] Fix the category list: `ai`, `web`, `cloud`, `devtools`, `security`
+- [x] Set categories: `ai`, `apps`, `computing`, `mobile`, `social-media`, `evs-transportation`
 - [x] Allow only lowercase, hyphenated tags
 - [x] Create `src/content/news/`
 - [x] Add three sample articles, one of them with `draft: true`

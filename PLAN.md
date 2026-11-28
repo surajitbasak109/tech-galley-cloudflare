@@ -24,7 +24,7 @@ Track completion in [PROGRESS.md](PROGRESS.md).
 
 - Create `src/content.config.ts`
 - Define `title`, `date`, `summary`, `source`, `category`, `tags`, `draft`
-- Fix the category list: `ai`, `web`, `cloud`, `devtools`, `security`
+- Use the editorial category list: `ai`, `apps`, `computing`, `mobile`, `social-media`, `evs-transportation`
 - Allow only lowercase, hyphenated tags
 - Create `src/content/news/`
 - Add three sample articles, one of them with `draft: true`
