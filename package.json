@@ -15,7 +15,9 @@
     "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5",
     "wrangler": "^4.169.0"
   },
   "devDependencies": {
