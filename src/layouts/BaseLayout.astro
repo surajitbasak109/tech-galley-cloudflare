@@ -1,17 +1,21 @@
 ---
-import '@/styles/global.css';
-import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
+import "@/styles/global.css";
+import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
+import Navbar from "@/components/Navbar.astro";
 
 interface Props {
   title: string;
   description: string;
-  type?: 'website' | 'article';
+  type?: "website" | "article";
   noindex?: boolean;
   canonicalPath?: string;
 }
 
-const { title, description, type = 'website', noindex = false } = Astro.props;
-const canonical = new URL(Astro.props.canonicalPath ?? Astro.url.pathname, Astro.site);
+const { title, description, type = "website", noindex = false } = Astro.props;
+const canonical = new URL(
+  Astro.props.canonicalPath ?? Astro.url.pathname,
+  Astro.site,
+);
 ---
 
 <!doctype html>
@@ -28,26 +32,36 @@ const canonical = new URL(Astro.props.canonicalPath ?? Astro.url.pathname, Astro
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <link rel="alternate" type="application/rss+xml" title="TechGalley" href="/rss.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="TechGalley"
+      href="/rss.xml"
+    />
     <slot name="head" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <a class="skip-link" href="#content">Skip to content</a>
-    <header class="masthead">
-      <div class="container">
-        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36" />TechGalley</a>
-        <nav aria-label="Main">
-          {CATEGORIES.map((category) => (
-            <a href={`/category/${category}/`} aria-current={Astro.url.pathname === `/category/${category}/` ? 'page' : undefined}>{CATEGORY_LABELS[category]}</a>
-          ))}
-          <a href="/about/">About</a>
-        </nav>
-      </div>
-    </header>
-    <main class="container" id="content" tabindex="-1">
+    <a
+      class="absolute left-2 top-2 translate-y-[-160%] bg-white px-4 py-2 focus:translate-y-0"
+      href="#content"
+    >
+      Skip to content
+    </a>
+
+    <Navbar />
+    <main
+      class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block"
+      id="content"
+      tabindex="-1"
+    >
       <slot />
     </main>
-    <footer class="container"><a href="/">TechGalley</a><a href="/about/">About</a></footer>
+    <footer class="mx-auto flex w-[min(64rem,90%)] justify-between border-t-2 border-ink py-5">
+      <a class="font-bold text-ink" href="/">
+        TechGalley
+      </a>
+      <a href="/about/">About</a>
+    </footer>
   </body>
 </html>

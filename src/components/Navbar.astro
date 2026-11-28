@@ -1,0 +1,72 @@
+---
+import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
+---
+
+<header
+  id="header"
+  class="fixed top-0 left-0 w-full h-(--size-header-height) z-1000 [transition:margin-top_.3s_ease-in-out] [-webkit-transition:margin-top_.3s_ease-in-out] [background:var(--color-surface-nav)] [border-bottom:var(--border-subtle)]"
+>
+  <div id="bg"></div>
+
+  <div class="flex items-center p-[0_var(--space-page-margin-x)] m-auto h-full relative max-w-(--size-content-max-width-full)">
+    <div class="relative p-[.8rem] cursor-pointer h-(--size-icon-nav) w-[calc(var(--size-icon-nav)*1.2)] left-[-.8rem]">
+      <div class="[content:''] block h-0 w-full [border-bottom:var(--line-weight-icon-menu)_solid_var(--color-icon-nav)] relative top-[50%] after:[content:''] after:block after:h-0 after:w-full after:[border-bottom:var(--line-weight-icon-menu)_solid_var(--color-icon-nav)] before:[content:''] before:absolute before:block before:h-0 before:w-full before:[border-bottom:var(--line-weight-icon-menu)_solid_var(--color-icon-nav) before:[top:calc(((var(--size-icon-nav)/_2)_*_-1)_+_var(--line-weight-icon-menu))]]"></div>
+    </div>
+
+    <h1
+      id="logo"
+      class="relative my-0 mx-auto left-0 right-0 w-(--size-logo-main) block mr-[1.6rem] ml-[.8rem]"
+    >
+      <a href="/" class="block p-0">
+        <img
+          src="/tech-galley-logo-RGB-default.svg"
+          alt="Engadget"
+          width="135"
+          height="28"
+          class="block w-auto h-full"
+        />
+      </a>
+    </h1>
+    <div
+      id="logo-icon"
+      class="relative mr-[1.6rem] ml-[.8rem] w-(--size-logo-icon-header) hidden"
+    >
+      <a href="/">
+        <img
+          src="/tech-galley-logo-RGB-default.svg"
+          alt="Engadget"
+          width="28"
+          height="28"
+        />{" "}
+      </a>
+    </div>
+
+    <div id="top-nav-title" class="hidden">
+      TechGalley | Technology News
+    </div>
+
+    <div id="top-nav" class="leading-none flex-1 relative h-full gap-8 flex">
+      <nav class="z-3 relative my-0 mx-[2.4rem] h-full align-middle overflow-visible block">
+        <ul class="flex flex-wrap gap-y-2500 pointer-events-none my-0 ps-0 [list-style:none]">
+          {CATEGORIES.map((category) => (
+            <li class="flex-none relative">
+              <a
+                href={`/category/${category}/`}
+                aria-current={
+                  Astro.url.pathname === `/category/${category}/`
+                    ? "page"
+                    : undefined
+                }
+                class="items-center [transition:transform_.2s] [pointer-events:all] mr-8 py-0 px-[.8rem] inline-block [font:1.6rem/var(--size-header-height)_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-nav)"
+              >
+                {CATEGORY_LABELS[category]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div id="is-tablet"></div>
+  <div id="is-mobile"></div>
+</header>

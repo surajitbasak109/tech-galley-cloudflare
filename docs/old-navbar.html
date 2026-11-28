@@ -1,0 +1,35 @@
+<header class="border-t-[5px] border-accent">
+      <div class="mx-auto w-[min(64rem,90%)]">
+        <a
+          class="my-4 inline-flex items-center gap-2 font-serif text-[2rem] font-bold leading-tight text-ink no-underline"
+          href="/"
+        >
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          TechGalley
+        </a>
+        <nav
+          class="flex flex-wrap gap-x-6 border-y border-rule"
+          aria-label="Main"
+        >
+          {CATEGORIES.map((category) => (
+            <a
+              class="py-2 font-semibold text-ink hover:text-accent hover:underline aria-[current=page]:text-accent aria-[current=page]:underline"
+              href={`/category/${category}/`}
+              aria-current={
+                Astro.url.pathname === `/category/${category}/`
+                  ? "page"
+                  : undefined
+              }
+            >
+              {CATEGORY_LABELS[category]}
+            </a>
+          ))}
+          <a
+            class="py-2 font-semibold text-ink hover:text-accent hover:underline"
+            href="/about/"
+          >
+            About
+          </a>
+        </nav>
+      </div>
+    </header>

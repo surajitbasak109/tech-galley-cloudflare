@@ -1,168 +1,189 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light;
-  --paper: #faf8f2;
-  --ink: #212b29;
-  --muted: #525e59;
-  --accent: #933b21;
-  --rule: #c8c9bf;
-  font-family: "Source Sans 3", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
+@theme {
+  /* Fonts */
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+
+  /* Brand colors */
+  --color-paper: #faf8f2;
+  --color-ink: #212b29;
+  --color-muted: #525e59;
+  --color-accent: #933b21;
+  --color-rule: #c8c9bf;
+  --color-focus: #006d83;
 }
 
-* {
-  box-sizing: border-box;
+:root {
+  --color-surface-page: #ffffff;
+  --color-surface-card: var(--color-surface-page);
+  --color-surface-nav: var(--color-surface-page);
+  --color-surface-footer: var(--color-surface-page);
+  --color-surface-media: #dddddd;
+  --color-text-body: #222222;
+  --color-text-heading: #010101;
+  --color-text-link: #008eec;
+  --color-text-nav: var(--color-text-body);
+  --color-text-footer: var(--color-text-body);
+  --color-icon-nav: var(--color-text-body);
+  --type-body-family: Arial, Helvetica, sans-serif;
+  --type-body-letter-spacing: 0;
+  --type-heading-family: Arial, Helvetica, sans-serif;
+  --type-heading-letter-spacing: 0;
+  --type-label-family: Arial, Helvetica, sans-serif;
+  --type-label-letter-spacing: 0;
+  --type-label-text-transform: none;
+  --size-icon-nav: 1.6rem;
+  --size-icon-submenu: 1.2rem;
+  --size-logo-main: 10rem;
+  --size-logo-icon-header: 3.6rem;
+  --size-logo-footer: 4.8rem;
+  --size-header-height: 6.4rem;
+  --size-sidebar-menu-width: 32rem;
+  --size-content-max-width-full: 1250px;
+  --size-content-max-width-narrow: 980px;
+  --size-content-max-width-prose: 780px;
+  --space-page-margin-x: 1.6rem;
+  --space-page-margin-y: 1.6rem;
+  --space-page-grid-gap-md: 1.2rem;
+  --space-page-grid-gap-sm: 1.2rem;
+  --color-foundation-white: #fff;
+  --color-purple-100: #f7f2f9;
+  --color-purple-200: #ebd2f5;
+  --color-purple-300: #9a58b5;
+  --color-purple-400: #6c3b80;
+  --color-gray-100: #f5f3f5;
+  --color-gray-200: #e0dfe0;
+  --color-gray-300: #827e82;
+  --color-gray-400: #2d2c2e;
+  --color-gray-500: #0e0811;
+  --color-green-300: #009c94;
+  --color-red-300: #e32600;
+  --color-text-default: var(--color-gray-400);
+  --color-text-strong: var(--color-gray-500);
+  --color-text-muted: var(--color-gray-300);
+  --color-text-inverse: var(--color-foundation-white);
+  --color-text-accent: var(--color-purple-300);
+  --color-text-action: var(--color-purple-300);
+  --color-text-action-strong: var(--color-purple-400);
+  --color-surface-default: var(--color-foundation-white);
+  --color-surface-subtle: var(--color-gray-100);
+  --color-surface-inverse: var(--color-gray-400);
+  --color-surface-action: var(--color-purple-300);
+  --color-surface-action-strong: var(--color-purple-400);
+  --color-surface-action-subtle: var(--color-purple-100);
+  --color-surface-accent: var(--color-purple-300);
+  --color-surface-muted: var(--color-gray-300);
+  --color-border-default: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-400);
+  --color-border-action-muted: var(--color-purple-200);
+  --color-icon-default: var(--color-gray-400);
+  --color-icon-muted: var(--color-gray-300);
+  --color-icon-inverse: var(--color-foundation-white);
+  --color-icon-action: var(--color-purple-300);
+  --color-icon-success: var(--color-green-300);
+  --color-icon-error: var(--color-red-300);
+  --color-text-body: var(--color-text-default);
+  --color-text-heading: var(--color-text-strong);
+  --color-text-link: var(--color-text-action);
+  --color-surface-media: var(--color-surface-subtle);
+  --font-family-sans-bold:
+    "guardian-sans-bold", "guardian-sans-bold-fallback", sans-serif;
+  --font-family-sans:
+    "guardian-sans-regular", "guardian-sans-regular-fallback", sans-serif;
+  --type-body-family: var(--font-family-sans);
+  --type-heading-family: var(--font-family-sans-bold);
+  --type-label-family: var(--font-family-sans);
+  --type-label-letter-spacing: 0.2px;
+  --type-label-bold-family: var(--font-family-sans-bold);
+  --border-subtle: 1px solid var(--color-border-default);
+  --border-subtle-thick: 2px solid var(--color-border-default);
+  --border-strong: 2px solid var(--color-border-strong);
+  --radius-card: 8px;
+  --radius-media: 8px;
+  --radius-button: 999px;
+  --icon-rounded-triangle: url("https://www.engadget.com/img/rounded-triangle-icon-right.svg");
+  --icon-rounded-triangle-down: url("https://www.engadget.com/img/rounded-triangle-icon-down.svg");
+  --icon-comment-bubble: url("https://www.engadget.com/img/comment-icon-outline.svg");
+  --size-icon-nav: 1.4rem;
+  --line-weight-icon-menu: 2px;
+  --size-logo-main: 13.5rem;
+  --size-logo-icon-header: 3.8rem;
+  --size-logo-footer: 4.2rem;
+  --size-sidebar-menu-width: 33rem;
 }
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.6;
-}
-.container {
-  width: min(64rem, 90%);
-  margin-inline: auto;
-}
-a {
-  color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-a:hover {
-  text-decoration: underline;
-}
-:focus-visible {
-  outline: 3px solid #006d83;
-  outline-offset: 3px;
-}
-.skip-link {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  transform: translateY(-160%);
-  background: white;
-  padding: 0.5rem 1rem;
-}
-.skip-link:focus {
-  transform: none;
-}
-.masthead {
-  border-top: 5px solid var(--accent);
-}
-.brand,
-h1,
-h2 {
-  font-family: "Source Serif 4", Georgia, serif;
-  line-height: 1.14;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 2rem;
-  font-weight: bold;
-  margin-block: 1rem;
-}
-.brand,
-nav a,
-.article-list h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 1.5rem;
-  border-block: 1px solid var(--rule);
-}
-nav a {
-  padding-block: 0.55rem;
-  font-weight: 600;
-}
-nav a[aria-current],
-nav a:hover {
-  color: var(--accent);
-  text-decoration: underline;
-}
-main {
-  flex: 1;
-  padding-block: clamp(2rem, 5vw, 4rem);
-  overflow-wrap: anywhere;
-}
-h1 {
-  max-width: 24ch;
-  font-size: clamp(2.3rem, 6vw, 4.4rem);
-  letter-spacing: -0.045em;
-  margin: 0 0 1.5rem;
-}
-h2 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-article {
-  max-width: 70ch;
-}
-article p,
-article li {
-  font-size: 1.08rem;
-}
-article img {
-  max-width: 100%;
-  height: auto;
-}
-pre {
-  max-width: 100%;
-  overflow-x: auto;
-  padding: 1rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.4rem;
-}
-code {
-  font:
-    0.92em/1.55 ui-monospace,
-    monospace;
-}
-.article-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border-top: 2px solid var(--ink);
-}
-.article-list li {
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--rule);
-}
-.article-list h2 {
-  margin: 0.4rem 0;
-}
-.article-list h2 a:hover,
-.brand:hover {
-  text-decoration: underline;
-}
-.article-list p {
-  max-width: 65ch;
-  margin: 0;
-  color: var(--muted);
-}
-.byline {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.3rem 1rem;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-.byline a {
-  font-weight: bold;
-}
-footer {
-  display: flex;
-  justify-content: space-between;
-  border-top: 2px solid var(--ink);
-  padding-block: 1.25rem;
-}
-footer a:first-child {
-  color: var(--ink);
-  font-weight: bold;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: normal;
+    word-spacing: normal;
+    font-kerning: normal;
+  }
+
+  body,
+  html {
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  body {
+    @apply m-0 flex min-h-screen flex-col bg-paper font-sans leading-relaxed text-ink;
+  }
+
+  body {
+    font-family: var(--type-body-family);
+    letter-spacing: var(--type-body-letter-spacing);
+    color: var(--color-text-body);
+    background: var(--color-surface-page);
+  }
+
+  :where(h1, h2) {
+    @apply font-serif leading-tight;
+  }
+
+  h1 {
+    @apply mb-6 max-w-[24ch] text-[clamp(2.3rem,6vw,4.4rem)] tracking-[-0.045em];
+  }
+
+  article {
+    @apply max-w-[70ch];
+  }
+
+  article p,
+  article li {
+    @apply text-[1.08rem];
+  }
+
+  article img {
+    @apply h-auto max-w-full;
+  }
+
+  pre {
+    @apply max-w-full overflow-x-auto rounded border border-rule p-4;
+  }
+
+  code {
+    @apply font-mono text-[0.92em] leading-relaxed;
+  }
+
+  a {
+    @apply text-accent underline-offset-4;
+  }
+
+  a:hover {
+    @apply underline;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-focus;
+  }
 }

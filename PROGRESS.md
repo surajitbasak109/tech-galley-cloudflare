@@ -136,14 +136,14 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Progress log
 
-| Date       | Phase    | What was done                                                            | Next step       | Blockers |
-| ---------- | -------- | ------------------------------------------------------------------------ | --------------- | -------- |
-| 2026-11-28 | Planning | Plan created                                                             | Start Phase 0   | None     |
-| 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                     | Commit and push | None     |
-| 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build | Start Phase 2   | None     |
-| 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden      | Start Phase 3   | None     |
-| 2026-11-28 | 3        | Category and tag pages and links added                                   | Start Phase 4   | None     |
-| 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px | Start Phase 5 | None |
-| 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None |
-| 2026-11-28 | 5 | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview | Start Phase 6 | None |
-| 2026-11-28 | 6 | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview | Continue quality checks | None |
+| Date       | Phase    | What was done                                                                                                       | Next step                                           | Blockers |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------- |
+| 2026-11-28 | Planning | Plan created                                                                                                        | Start Phase 0                                       | None     |
+| 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                                                                | Commit and push                                     | None     |
+| 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build                                            | Start Phase 2                                       | None     |
+| 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden                                                 | Start Phase 3                                       | None     |
+| 2026-11-28 | 3        | Category and tag pages and links added                                                                              | Start Phase 4                                       | None     |
+| 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px           | Start Phase 5                                       | None     |
+| 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None     |
+| 2026-11-28 | 5        | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview             | Start Phase 6                                       | None     |
+| 2026-11-28 | 6        | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview         | Continue quality checks                             | None     |

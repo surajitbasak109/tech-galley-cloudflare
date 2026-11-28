@@ -10,15 +10,15 @@ const { articles } = Astro.props;
 ---
 
 {articles.length === 0 ? (
-  <p>No articles yet.</p>
+  <p class="text-muted">No articles yet.</p>
 ) : (
-  <ul class="article-list">
+  <ul class="m-0 list-none border-t-2 border-ink p-0">
     {articles.map((article, index) => (
-      <li>
+      <li class="border-b border-rule py-6">
         {article.data.image && (
-          <a href={`/news/${article.id}/`} tabindex="-1" aria-hidden="true">
+          <a class="mb-4 block" href={`/news/${article.id}/`} tabindex="-1" aria-hidden="true">
             <img
-              class="thumbnail"
+              class="block aspect-43/24 h-auto w-full object-cover"
               src={article.data.image}
               alt=""
               width="1376"
@@ -28,8 +28,8 @@ const { articles } = Astro.props;
             />
           </a>
         )}
-        <div class="byline">
-          <a href={`/category/${article.data.category}/`}>
+        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted">
+          <a class="font-bold" href={`/category/${article.data.category}/`}>
             {CATEGORY_LABELS[article.data.category]}
           </a>
           <time datetime={article.data.date.toISOString()}>
@@ -39,21 +39,11 @@ const { articles } = Astro.props;
             })}
           </time>
         </div>
-        <h2>
-          <a href={`/news/${article.id}/`}>{article.data.title}</a>
+        <h2 class="my-2 font-serif text-2xl leading-tight">
+          <a class="text-ink no-underline hover:underline" href={`/news/${article.id}/`}>{article.data.title}</a>
         </h2>
-        <p>{article.data.summary}</p>
+        <p class="m-0 max-w-[65ch] text-muted">{article.data.summary}</p>
       </li>
     ))}
   </ul>
 )}
-
-<style>
-  .thumbnail {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 43 / 24;
-    object-fit: cover;
-  }
-</style>

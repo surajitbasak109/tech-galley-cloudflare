@@ -1,12 +1,15 @@
 ---
-import ArticleList from '@/components/ArticleList.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getPublishedNews } from '@/lib/news';
+import ArticleList from "@/components/ArticleList.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPublishedNews } from "@/lib/news";
 
 const articles = await getPublishedNews();
 ---
 
-<BaseLayout title="TechGalley" description="Developer-focused news and insight.">
+<BaseLayout
+  title="TechGalley"
+  description="Developer-focused news and insight."
+>
   <h1>Latest news</h1>
   <ArticleList articles={articles} />
 </BaseLayout>

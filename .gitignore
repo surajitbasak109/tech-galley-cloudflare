@@ -31,3 +31,6 @@ pnpm-debug.log*
 
 # local originals for R2 uploads
 /media/
+
+# hidden vscode directory
+/.vscode/
