@@ -1,0 +1,19 @@
+Featured images from the WordPress export, matched to articles in src/content/news.
+
+Flipkart names interim leaders as Kalyan Krishnamurthy steps down
+https://techgalley.wordpress.com/wp-content/uploads/2026/11/flipkart-interim-leadership-ceo-steps-down.webp
+
+Gemini API adds on-demand tool schemas for larger agent toolkits
+https://techgalley.wordpress.com/wp-content/uploads/2026/11/gemini-api-on-demand-tool-schemas.webp
+
+GitHub previews issue statuses and repository boards
+https://techgalley.wordpress.com/wp-content/uploads/2026/11/github-issue-statuses-repository-boards.webp
+
+Minfy, AWS expand global AI and cloud partnership
+https://techgalley.wordpress.com/wp-content/uploads/2026/11/minfy-aws-five-year-ai-production-partnership.webp
+
+OpenAI previews discounted background completion windows for the Responses API
+https://techgalley.wordpress.com/wp-content/uploads/2026/11/openai-responses-api-discounted-background-windows.webp
+
+Z.AI misses its November model target as US compute rules tighten
+https://techgalley.wordpress.com/wp-content/uploads/2026/11/zai-glm-5-5-missed-november-target-us-compute-rules.webp

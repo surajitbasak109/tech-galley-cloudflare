@@ -4,7 +4,22 @@ date: 2026-11-27
 summary: "Z.AI missed its November GLM-5.5 target, partly linked to distillation safeguards. A separate US compute rule also took effect."
 source: "https://www.reuters.com/world/china/us-chip-curbs-distillation-crackdown-threaten-chinese-ai-model-development-2026-11-26/"
 category: "ai"
-tags: ["ai", "ai-compute", "artificial-intelligence", "chatgpt", "china", "glm-5-5", "model-distillation", "moonshot-ai", "technology", "us-export-controls", "z-ai"]
+tags:
+  [
+    "ai",
+    "ai-compute",
+    "artificial-intelligence",
+    "chatgpt",
+    "china",
+    "glm-5-5",
+    "model-distillation",
+    "moonshot-ai",
+    "technology",
+    "us-export-controls",
+    "z-ai",
+  ]
+image: "/media/images/zai-glm-5-5-missed-november-target-us-compute-rules.webp"
+imageAlt: "Flat illustration of two blocked paths for hardware and knowledge transfer leading to a longer development cycle."
 draft: false
 ---
 
@@ -16,7 +31,7 @@ A separate US Commerce Department rule took effect on 19 November. It introduced
 
 ## Why it matters
 
-This is a strategic inflection point in the global AI race. The tightening of both hardware and knowledge-transfer channels means the US is no longer just restricting *what* China can buy, but *how* Chinese firms can learn and iterate.
+This is a strategic inflection point in the global AI race. The tightening of both hardware and knowledge-transfer channels means the US is no longer just restricting _what_ China can buy, but _how_ Chinese firms can learn and iterate.
 
 Here’s why this matters in practice:
 
@@ -46,7 +61,7 @@ My understanding of this story, based on the Reuters excerpt and how these two m
 
 - **Chip curbs alone** were leaky — if you can't buy the hardware, you can still "borrow" its intelligence through API access or distilled weights.
 - **The distillation crackdown** plugs that leak by restricting who can use teacher-model outputs to train competing models.
-- Together they attack **both ends** of the pipeline: the physical hardware *and* the knowledge transfer path.
+- Together they attack **both ends** of the pipeline: the physical hardware _and_ the knowledge transfer path.
 
 **What "longer development cycles" implies:** Chinese labs now have to do more work with less — building domestic chip alternatives (e.g., Huawei's Ascend line), optimizing inefficiently, or retraining from scratch rather than leveraging existing frontier models. It doesn't stop Chinese AI, but it raises cost and time per model iteration.
 

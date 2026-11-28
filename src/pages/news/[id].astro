@@ -1,9 +1,9 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { render } from 'astro:content';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { CATEGORY_LABELS } from '@/lib/categories';
-import { getPublishedNews } from '@/lib/news';
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { CATEGORY_LABELS } from "@/lib/categories";
+import { getPublishedNews } from "@/lib/news";
 
 export const getStaticPaths = (async () => {
   const articles = await getPublishedNews();
@@ -16,33 +16,67 @@ export const getStaticPaths = (async () => {
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { article } = Astro.props;
-const { title, summary, date, source, category, tags } = article.data;
+const { title, summary, date, source, category, tags, image, imageAlt } =
+  article.data;
 const { Content } = await render(article);
 const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'NewsArticle',
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
   headline: title,
   description: summary,
   datePublished: date.toISOString(),
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
-  publisher: { '@type': 'Organization', name: 'TechGalley' },
+  publisher: { "@type": "Organization", name: "TechGalley" },
   articleSection: CATEGORY_LABELS[category],
+  ...(image && { image: new URL(image, Astro.site).href }),
 };
-const displayDate = date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const displayDate = date.toLocaleDateString("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
-<BaseLayout title={`${title} | TechGalley`} description={summary} type="article">
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+<BaseLayout
+  title={`${title} | TechGalley`}
+  description={summary}
+  type="article"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+  />
   <article>
     <h1>{title}</h1>
-    <p><time datetime={date.toISOString()}>{displayDate}</time></p>
-    <p>Category: <a href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a></p>
+    <p>
+      <time datetime={date.toISOString()}>{displayDate}</time>
+    </p>
+    <p>
+      Category:{" "}
+      <a href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a>
+    </p>
     {tags.length > 0 && (
       <ul aria-label="Tags">
-        {tags.map((tag) => <li><a href={`/tag/${tag}/`}>{tag}</a></li>)}
+        {tags.map((tag) => (
+          <li>
+            <a href={`/tag/${tag}/`}>{tag}</a>
+          </li>
+        ))}
       </ul>
     )}
+    {image && (
+      <img
+        src={image}
+        alt={imageAlt}
+        width="1376"
+        height="768"
+        fetchpriority="high"
+        style="width: 100%; height: auto;"
+      />
+    )}
     <Content />
-    <p><a href={source}>Read the original source</a></p>
+    <p>
+      <a href={source}>Read the original source</a>
+    </p>
   </article>
 </BaseLayout>

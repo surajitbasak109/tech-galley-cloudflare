@@ -5,6 +5,8 @@ summary: "Tool Retrieval, in preview for the Gemini Interactions API, loads tool
 source: "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
 category: "ai"
 tags: ["agent", "ai", "api", "engineering", "model", "schema", "toolkit"]
+image: "/media/images/gemini-api-on-demand-tool-schemas.webp"
+imageAlt: "Google Gemini API on demand tool schemas"
 draft: false
 ---
 

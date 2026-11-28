@@ -4,7 +4,18 @@ date: 2026-11-27
 summary: "Flipkart moves to interim leadership as Kalyan Krishnamurthy steps down amid losses, a delayed IPO, and senior exits."
 source: "https://corporate.walmart.com/news/2026/11/kalyan-krishnamurthy-to-leave-flipkart"
 category: "web"
-tags: ["flipkart", "history", "interim-leadership", "ipo-delay", "news", "poetry", "ecommerce"]
+tags:
+  [
+    "flipkart",
+    "history",
+    "interim-leadership",
+    "ipo-delay",
+    "news",
+    "poetry",
+    "ecommerce",
+  ]
+image: "/media/images/flipkart-interim-leadership-ceo-steps-down.webp"
+imageAlt: "Flat illustration on dark navy showing a shopping bag beside an empty chair, labelled interim leadership."
 draft: false
 ---
 

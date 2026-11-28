@@ -4,7 +4,17 @@ date: 2026-11-27
 summary: "OpenAI's public beta offers 30% or 40% lower token rates for two-hour or eight-hour background windows. See what it means for developers."
 source: "https://openai.com/products/release-notes/"
 category: "ai"
-tags: ["api-pricing", "asynchronous-processing", "background-mode", "cost-optimization", "openai", "response-api"]
+tags:
+  [
+    "api-pricing",
+    "asynchronous-processing",
+    "background-mode",
+    "cost-optimization",
+    "openai",
+    "response-api",
+  ]
+image: "/media/images/openai-responses-api-discounted-background-windows.webp"
+imageAlt: "Illustration of code request cards moving toward a server along two paths: a 2h window at 30% off and an 8h window at 40% off."
 draft: false
 ---
 

@@ -1,9 +1,9 @@
 ---
-import { CATEGORY_LABELS } from '@/lib/categories';
-import type { CollectionEntry } from 'astro:content';
+import { CATEGORY_LABELS } from "@/lib/categories";
+import type { CollectionEntry } from "astro:content";
 
 interface Props {
-  articles: CollectionEntry<'news'>[];
+  articles: CollectionEntry<"news">[];
 }
 
 const { articles } = Astro.props;
@@ -13,17 +13,47 @@ const { articles } = Astro.props;
   <p>No articles yet.</p>
 ) : (
   <ul class="article-list">
-    {articles.map((article) => (
+    {articles.map((article, index) => (
       <li>
+        {article.data.image && (
+          <a href={`/news/${article.id}/`} tabindex="-1" aria-hidden="true">
+            <img
+              class="thumbnail"
+              src={article.data.image}
+              alt=""
+              width="1376"
+              height="768"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </a>
+        )}
         <div class="byline">
-          <a href={`/category/${article.data.category}/`}>{CATEGORY_LABELS[article.data.category]}</a>
+          <a href={`/category/${article.data.category}/`}>
+            {CATEGORY_LABELS[article.data.category]}
+          </a>
           <time datetime={article.data.date.toISOString()}>
-            {article.data.date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+            {article.data.date.toLocaleDateString("en-GB", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            })}
           </time>
         </div>
-        <h2><a href={`/news/${article.id}/`}>{article.data.title}</a></h2>
+        <h2>
+          <a href={`/news/${article.id}/`}>{article.data.title}</a>
+        </h2>
         <p>{article.data.summary}</p>
       </li>
     ))}
   </ul>
 )}
+
+<style>
+  .thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 43 / 24;
+    object-fit: cover;
+  }
+</style>

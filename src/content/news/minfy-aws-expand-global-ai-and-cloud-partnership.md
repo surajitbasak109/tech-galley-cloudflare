@@ -4,7 +4,22 @@ date: 2026-11-27
 summary: "Minfy and AWS signed a five-year deal targeting three times the value of their 2024 deal, focused on moving enterprise AI from pilot to production."
 source: "https://www.expresscomputer.in/news/minfy-aws-expand-global-ai-and-cloud-partnership/141708/"
 category: "ai"
-tags: ["ai", "ai-deployment", "ai-production", "artificial-intelligence", "business", "chatgpt", "cloud-partnership", "enterprise-ai", "five-year-agreement", "industry-ai-solutions", "technology"]
+tags:
+  [
+    "ai",
+    "ai-deployment",
+    "ai-production",
+    "artificial-intelligence",
+    "business",
+    "chatgpt",
+    "cloud-partnership",
+    "enterprise-ai",
+    "five-year-agreement",
+    "industry-ai-solutions",
+    "technology",
+  ]
+image: "/media/images/minfy-aws-five-year-ai-production-partnership.webp"
+imageAlt: "Flat illustration shows a small AI pilot idea moving along steps to a larger production building on a dark navy background."
 draft: false
 ---
 

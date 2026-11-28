@@ -22,3 +22,12 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Wrangler local state
+/.wrangler/
+
+# local secrets
+.dev.vars*
+
+# local originals for R2 uploads
+/media/
