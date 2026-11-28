@@ -25,13 +25,13 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 7     | Cloudflare Pages hosting | Not started |              |
 | 8     | After launch             | Not started |              |
 
-## Phase 0: Project setup - In Progress
+## Phase 0: Project setup - Done on 28/11/2026
 
 - [x] Check that the installed Node.js version is supported by the current Astro release
 - [x] Create the project: `npm create astro@latest tech-galley` (if the repo folder already has files, create it elsewhere and copy it in)
 - [x] Add `.gitignore` entries for `node_modules/`, `dist/`, `.astro/`, `.env`
 - [x] Save the Node version in `.nvmrc`
-- [ ] Commit `package-lock.json` and push to GitHub
+- [x] Commit `package-lock.json` and push to GitHub
 
 **Done when:** `npm run dev` and `npm run build` both succeed.
 
@@ -136,7 +136,8 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Progress log
 
-| Date       | Phase    | What was done                                        | Next step       | Blockers |
-| ---------- | -------- | ---------------------------------------------------- | --------------- | -------- |
-| 2026-11-28 | Planning | Plan created                                         | Start Phase 0   | None     |
-| 2026-11-28 | 0        | Astro project set up; build, dev and preview checked | Commit and push | None     |
+| Date       | Phase    | What was done                                                            | Next step       | Blockers |
+| ---------- | -------- | ------------------------------------------------------------------------ | --------------- | -------- |
+| 2026-11-28 | Planning | Plan created                                                             | Start Phase 0   | None     |
+| 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                     | Commit and push | None     |
+| 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build | Start Phase 2   | None     |
