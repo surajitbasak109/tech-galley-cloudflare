@@ -21,7 +21,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 3     | Categories and tags      | Done        | 28/11/2026   |
 | 4     | Design and usability     | Done        | 28/11/2026   |
 | 5     | SEO                      | Done        | 28/11/2026   |
-| 6     | Quality checks           | Not started |              |
+| 6     | Quality checks           | In progress |              |
 | 7     | Cloudflare Pages hosting | Not started |              |
 | 8     | After launch             | Not started |              |
 
@@ -95,7 +95,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 6: Quality checks
 
-- [ ] `pnpm run build` completes without errors
+- [x] `pnpm run build` completes without errors
 - [ ] `pnpm run preview`: check home, article, category, tag and 404 pages
 - [ ] No broken links
 - [ ] Run Lighthouse and fix major issues
@@ -146,3 +146,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px | Start Phase 5 | None |
 | 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None |
 | 2026-11-28 | 5 | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview | Start Phase 6 | None |
+| 2026-11-28 | 6 | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview | Continue quality checks | None |

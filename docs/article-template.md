@@ -10,8 +10,10 @@ draft: true
 
 ## What happened
 
-## Why it matters
-
 ## My understanding
 
+## Why it matters
+
 ## Takeaway
+
+## Sources
