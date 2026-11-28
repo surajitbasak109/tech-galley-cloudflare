@@ -15,8 +15,8 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 | Phase | Name                     | Status      | Completed on |
 | ----- | ------------------------ | ----------- | ------------ |
-| 0     | Project setup            | Not started |              |
-| 1     | Content model            | Not started |              |
+| 0     | Project setup            | Done        | 28/11/2026   |
+| 1     | Content model            | Done        | 28/11/2026   |
 | 2     | Core pages               | Not started |              |
 | 3     | Categories and tags      | Not started |              |
 | 4     | Design and usability     | Not started |              |
@@ -25,7 +25,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 7     | Cloudflare Pages hosting | Not started |              |
 | 8     | After launch             | Not started |              |
 
-## Phase 0: Project setup - Done on 28/11/2026
+## Phase 0: Project setup
 
 - [x] Check that the installed Node.js version is supported by the current Astro release
 - [x] Create the project: `pnpm create astro@latest tech-galley` (if the repo folder already has files, create it elsewhere and copy it in)
@@ -37,13 +37,13 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 1: Content model
 
-- [ ] Create `src/content.config.ts`
-- [ ] Define `title`, `date`, `summary`, `source`, `category`, `tags`, `draft`
-- [ ] Fix the category list: `ai`, `web`, `cloud`, `devtools`, `security`
-- [ ] Allow only lowercase, hyphenated tags
-- [ ] Create `src/content/news/`
-- [ ] Add three sample articles, one of them with `draft: true`
-- [ ] Add an article template at `docs/article-template.md`
+- [x] Create `src/content.config.ts`
+- [x] Define `title`, `date`, `summary`, `source`, `category`, `tags`, `draft`
+- [x] Fix the category list: `ai`, `web`, `cloud`, `devtools`, `security`
+- [x] Allow only lowercase, hyphenated tags
+- [x] Create `src/content/news/`
+- [x] Add three sample articles, one of them with `draft: true`
+- [x] Add an article template at `docs/article-template.md`
 
 **Done when:** a file with missing or invalid metadata makes the build fail.
 
