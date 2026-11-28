@@ -1,4 +1,5 @@
 ---
+import { CATEGORY_LABELS } from '@/lib/categories';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -11,9 +12,18 @@ const { articles } = Astro.props;
 {articles.length === 0 ? (
   <p>No articles yet.</p>
 ) : (
-  <ul>
+  <ul class="article-list">
     {articles.map((article) => (
-      <li><a href={`/news/${article.id}/`}>{article.data.title}</a></li>
+      <li>
+        <div class="byline">
+          <a href={`/category/${article.data.category}/`}>{CATEGORY_LABELS[article.data.category]}</a>
+          <time datetime={article.data.date.toISOString()}>
+            {article.data.date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+          </time>
+        </div>
+        <h2><a href={`/news/${article.id}/`}>{article.data.title}</a></h2>
+        <p>{article.data.summary}</p>
+      </li>
     ))}
   </ul>
 )}

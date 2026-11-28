@@ -19,7 +19,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 1     | Content model            | Done        | 28/11/2026   |
 | 2     | Core pages               | Done        | 28/11/2026   |
 | 3     | Categories and tags      | Done        | 28/11/2026   |
-| 4     | Design and usability     | Not started |              |
+| 4     | Design and usability     | Done        | 28/11/2026   |
 | 5     | SEO                      | Not started |              |
 | 6     | Quality checks           | Not started |              |
 | 7     | Cloudflare Pages hosting | Not started |              |
@@ -70,12 +70,12 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 4: Design and usability
 
-- [ ] Mobile-friendly layout
-- [ ] Readable typography and code blocks
-- [ ] Header and footer
-- [ ] Show date and summary in article lists
-- [ ] Paginate the homepage once it passes about 20 articles
-- [ ] Favicon
+- [x] Mobile-friendly layout
+- [x] Readable typography and code blocks
+- [x] Header and footer
+- [x] Show date and summary in article lists
+- [ ] Paginate the homepage once it passes about 20 articles (deferred, two published)
+- [x] Favicon
 
 **Done when:** pages read well on a phone and a desktop, and keyboard navigation works.
 
@@ -143,3 +143,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build | Start Phase 2   | None     |
 | 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden      | Start Phase 3   | None     |
 | 2026-11-28 | 3        | Category and tag pages and links added                                   | Start Phase 4   | None     |
+| 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px | Start Phase 5 | None |

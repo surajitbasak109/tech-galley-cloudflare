@@ -1,4 +1,5 @@
 ---
+import '@/styles/global.css';
 import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
 
 interface Props {
@@ -19,17 +20,21 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <header>
-      <nav aria-label="Main">
-        <a href="/">TechGalley</a>
-        {CATEGORIES.map((category) => (
-          <a href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a>
-        ))}
-        <a href="/about/">About</a>
-      </nav>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="masthead">
+      <div class="container">
+        <a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36" />TechGalley</a>
+        <nav aria-label="Main">
+          {CATEGORIES.map((category) => (
+            <a href={`/category/${category}/`} aria-current={Astro.url.pathname === `/category/${category}/` ? 'page' : undefined}>{CATEGORY_LABELS[category]}</a>
+          ))}
+          <a href="/about/">About</a>
+        </nav>
+      </div>
     </header>
-    <main>
+    <main class="container" id="content" tabindex="-1">
       <slot />
     </main>
+    <footer class="container"><a href="/">TechGalley</a><a href="/about/">About</a></footer>
   </body>
 </html>
