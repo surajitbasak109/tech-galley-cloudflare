@@ -19,7 +19,7 @@ const { tag } = Astro.params;
 const { articles } = Astro.props;
 ---
 
-<BaseLayout title={`Tag: ${tag} | TechGalley`} description={`TechGalley articles tagged ${tag}.`}>
+<BaseLayout noindex={articles.length < 3} title={`Tag: ${tag} | TechGalley`} description={`TechGalley articles tagged ${tag}.`}>
   <h1>Tag: {tag}</h1>
   <ArticleList articles={articles} />
 </BaseLayout>

@@ -20,7 +20,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2     | Core pages               | Done        | 28/11/2026   |
 | 3     | Categories and tags      | Done        | 28/11/2026   |
 | 4     | Design and usability     | Done        | 28/11/2026   |
-| 5     | SEO                      | Not started |              |
+| 5     | SEO                      | Done        | 28/11/2026   |
 | 6     | Quality checks           | Not started |              |
 | 7     | Cloudflare Pages hosting | Not started |              |
 | 8     | After launch             | Not started |              |
@@ -81,15 +81,15 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 5: SEO
 
-- [ ] Set `site` in `astro.config.mjs`
-- [ ] Unique title and description on every page
-- [ ] Canonical URL and Open Graph tags
-- [ ] `NewsArticle` structured data on article pages
-- [ ] Sitemap: `pnpm astro add sitemap`
-- [ ] `public/robots.txt` pointing to the sitemap
-- [ ] RSS feed using `@astrojs/rss`
-- [ ] `noindex, follow` on tag pages with fewer than three articles
-- [ ] Exclude those tag pages from the sitemap
+- [x] Set `site` in `astro.config.mjs`
+- [x] Unique title and description on every page
+- [x] Canonical URL and Open Graph tags
+- [x] `NewsArticle` structured data on article pages
+- [x] Sitemap: `pnpm astro add sitemap`
+- [x] `public/robots.txt` pointing to the sitemap
+- [x] RSS feed using `@astrojs/rss`
+- [x] `noindex, follow` on tag pages with fewer than three articles
+- [x] Exclude those tag pages from the sitemap
 
 **Done when:** the built HTML in `dist/` contains the correct tags and URLs.
 
@@ -144,3 +144,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden      | Start Phase 3   | None     |
 | 2026-11-28 | 3        | Category and tag pages and links added                                   | Start Phase 4   | None     |
 | 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px | Start Phase 5 | None |
+| 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None |

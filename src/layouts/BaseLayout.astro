@@ -5,9 +5,13 @@ import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
 interface Props {
   title: string;
   description: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  canonicalPath?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, type = 'website', noindex = false } = Astro.props;
+const canonical = new URL(Astro.props.canonicalPath ?? Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -17,6 +21,15 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="TechGalley" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="alternate" type="application/rss+xml" title="TechGalley" href="/rss.xml" />
+    <slot name="head" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
