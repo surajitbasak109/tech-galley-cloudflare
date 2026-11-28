@@ -13,12 +13,12 @@ Track completion in [PROGRESS.md](PROGRESS.md).
 ## Phase 0: Project setup
 
 - Check that the installed Node.js version is supported by the current Astro release
-- Create the project: `npm create astro@latest tech-galley` (if the repo folder already has files, create it elsewhere and copy it in)
+- Create the project: `pnpm create astro@latest tech-galley` (if the repo folder already has files, create it elsewhere and copy it in)
 - Add `.gitignore` entries for `node_modules/`, `dist/`, `.astro/`, `.env`
 - Save the Node version in `.nvmrc`
-- Commit `package-lock.json` and push to GitHub
+- Commit `pnpm-lock.yaml` and push to GitHub
 
-**Done when:** `npm run dev` and `npm run build` both succeed.
+**Done when:** `pnpm run dev` and `pnpm run build` both succeed.
 
 ## Phase 1: Content model
 
@@ -92,7 +92,7 @@ draft: true
 - Unique title and description on every page
 - Canonical URL and Open Graph tags
 - `NewsArticle` structured data on article pages
-- Sitemap: `npx astro add sitemap`
+- Sitemap: `pnpm astro add sitemap`
 - `public/robots.txt` pointing to the sitemap
 - RSS feed using `@astrojs/rss`
 - `noindex, follow` on tag pages with fewer than three articles
@@ -102,8 +102,8 @@ draft: true
 
 ## Phase 6: Quality checks
 
-- `npm run build` completes without errors
-- `npm run preview`: check home, article, category, tag and 404 pages
+- `pnpm run build` completes without errors
+- `pnpm run preview`: check home, article, category, tag and 404 pages
 - No broken links
 - Run Lighthouse and fix major issues
 - No secrets in the repo
@@ -120,7 +120,7 @@ Dashboard labels can change, so follow the closest match.
 - Give access to the `tech-galley` repo only
 - Production branch: `main`
 - Framework preset: Astro
-- Build command: `npm run build`
+- Build command: `pnpm run build`
 - Output directory: `dist`
 - Set the `NODE_VERSION` environment variable to match `.nvmrc`
 - Deploy
@@ -148,7 +148,7 @@ Dashboard labels can change, so follow the closest match.
 1. Copy the template into `src/content/news/` with a short, hyphenated file name.
 2. Fill in the metadata and write the article.
 3. Set `draft: false`.
-4. Run `npm run build` (or check the preview deployment).
+4. Run `pnpm run build` (or check the preview deployment).
 5. Push to `main`.
 6. Open the live page and check the links.
 

@@ -32,10 +32,10 @@ Check `package.json` first. The project may not be set up yet (Phase 0).
 
 | Task    | Command                                                        |
 | ------- | -------------------------------------------------------------- |
-| Install | `npm ci` (use `npm install` only when changing dependencies) |
-| Develop | `npm run dev`                                                 |
-| Build   | `npm run build`                                               |
-| Preview | `npm run preview`                                             |
+| Install | `pnpm ci` (use `pnpm install` only when changing dependencies) |
+| Develop | `pnpm run dev`                                                 |
+| Build   | `pnpm run build`                                               |
+| Preview | `pnpm run preview`                                             |
 
 ## Structure
 
@@ -107,8 +107,8 @@ Required metadata: `title`, `date`, `summary`, `source`, `category`. Optional: `
 
 ## Definition of done
 
-1. `npm run build` passes.
-2. Affected pages are checked with `npm run preview`.
+1. `pnpm run build` passes.
+2. Affected pages are checked with `pnpm run preview`.
 3. The phase's "Done when" check passes.
 4. `PROGRESS.md` is updated: checkboxes, status table and one log row.
 5. Your reply lists changed files, checks run and anything left unfinished.

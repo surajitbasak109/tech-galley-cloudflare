@@ -28,12 +28,12 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 ## Phase 0: Project setup - Done on 28/11/2026
 
 - [x] Check that the installed Node.js version is supported by the current Astro release
-- [x] Create the project: `npm create astro@latest tech-galley` (if the repo folder already has files, create it elsewhere and copy it in)
+- [x] Create the project: `pnpm create astro@latest tech-galley` (if the repo folder already has files, create it elsewhere and copy it in)
 - [x] Add `.gitignore` entries for `node_modules/`, `dist/`, `.astro/`, `.env`
 - [x] Save the Node version in `.nvmrc`
-- [x] Commit `package-lock.json` and push to GitHub
+- [x] Commit `pnpm-lock.yaml` and push to GitHub
 
-**Done when:** `npm run dev` and `npm run build` both succeed.
+**Done when:** `pnpm run dev` and `pnpm run build` both succeed.
 
 ## Phase 1: Content model
 
@@ -85,7 +85,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [ ] Unique title and description on every page
 - [ ] Canonical URL and Open Graph tags
 - [ ] `NewsArticle` structured data on article pages
-- [ ] Sitemap: `npx astro add sitemap`
+- [ ] Sitemap: `pnpm astro add sitemap`
 - [ ] `public/robots.txt` pointing to the sitemap
 - [ ] RSS feed using `@astrojs/rss`
 - [ ] `noindex, follow` on tag pages with fewer than three articles
@@ -95,8 +95,8 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 6: Quality checks
 
-- [ ] `npm run build` completes without errors
-- [ ] `npm run preview`: check home, article, category, tag and 404 pages
+- [ ] `pnpm run build` completes without errors
+- [ ] `pnpm run preview`: check home, article, category, tag and 404 pages
 - [ ] No broken links
 - [ ] Run Lighthouse and fix major issues
 - [ ] No secrets in the repo
@@ -111,7 +111,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [ ] Give access to the `tech-galley` repo only
 - [ ] Production branch: `main`
 - [ ] Framework preset: Astro
-- [ ] Build command: `npm run build`
+- [ ] Build command: `pnpm run build`
 - [ ] Output directory: `dist`
 - [ ] Set the `NODE_VERSION` environment variable to match `.nvmrc`
 - [ ] Deploy
