@@ -1,16 +1,15 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedNews } from '../lib/news';
+
+const articles = await getPublishedNews();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="TechGalley" description="Developer-focused news and insight.">
+  <h1>Latest news</h1>
+  <ul>
+    {articles.map((article) => (
+      <li><a href={`/news/${article.id}/`}>{article.data.title}</a></li>
+    ))}
+  </ul>
+</BaseLayout>

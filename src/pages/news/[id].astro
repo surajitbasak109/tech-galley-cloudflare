@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedNews } from '../../lib/news';
+
+export const getStaticPaths = (async () => {
+  const articles = await getPublishedNews();
+  return articles.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { article } = Astro.props;
+const { title, summary, date, source } = article.data;
+const { Content } = await render(article);
+const displayDate = date.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<BaseLayout title={`${title} | TechGalley`} description={summary}>
+  <article>
+    <h1>{title}</h1>
+    <p><time datetime={date.toISOString()}>{displayDate}</time></p>
+    <Content />
+    <p><a href={source}>Read the original source</a></p>
+  </article>
+</BaseLayout>

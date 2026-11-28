@@ -17,7 +17,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | ----- | ------------------------ | ----------- | ------------ |
 | 0     | Project setup            | Done        | 28/11/2026   |
 | 1     | Content model            | Done        | 28/11/2026   |
-| 2     | Core pages               | Not started |              |
+| 2     | Core pages               | Done        | 28/11/2026   |
 | 3     | Categories and tags      | Not started |              |
 | 4     | Design and usability     | Not started |              |
 | 5     | SEO                      | Not started |              |
@@ -49,13 +49,13 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 2: Core pages
 
-- [ ] Shared layout: `src/layouts/BaseLayout.astro`
-- [ ] Homepage listing title links, newest first
-- [ ] Article page: `src/pages/news/[id].astro`
-- [ ] Source link on every article
-- [ ] Hide drafts from every list and page
-- [ ] Add `src/pages/404.astro`
-- [ ] Add an About page
+- [x] Shared layout: `src/layouts/BaseLayout.astro`
+- [x] Homepage listing title links, newest first
+- [x] Article page: `src/pages/news/[id].astro`
+- [x] Source link on every article
+- [x] Hide drafts from every list and page
+- [x] Add `src/pages/404.astro`
+- [x] Add an About page
 
 **Done when:** a new markdown file appears on the homepage and opens correctly, and the draft does not.
 
@@ -141,3 +141,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | Planning | Plan created                                                             | Start Phase 0   | None     |
 | 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                     | Commit and push | None     |
 | 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build | Start Phase 2   | None     |
+| 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden      | Start Phase 3   | None     |
