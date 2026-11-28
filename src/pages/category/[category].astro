@@ -30,7 +30,7 @@ const eagerCount = ["ai", "apps", "computing"].includes(
   title={`${label} news | TechGalley`}
   description={`TechGalley articles in the ${label} category.`}
 >
-  <main class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
+  <main id="main-content" class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
     <h1>{label}</h1>
     <ArticleList articles={articles} eagerCount={eagerCount} />
   </main>

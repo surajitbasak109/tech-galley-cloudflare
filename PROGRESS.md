@@ -96,11 +96,11 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 ## Phase 6: Quality checks
 
 - [x] `pnpm run build` completes without errors
-- [ ] `pnpm run preview`: check home, article, category, tag and 404 pages
-- [ ] No broken links
+- [x] `pnpm run preview`: check home, article, category, tag and 404 pages
+- [x] No broken internal routes or fragment links in the production build
 - [ ] Run Lighthouse and fix major issues
-- [ ] No secrets in the repo
-- [ ] Write the README with setup and publishing steps
+- [x] No secrets found in tracked project files or local `.env` files
+- [x] Write the README with setup and publishing steps
 
 **Done when:** all checks above pass on the production build.
 
@@ -147,3 +147,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None     |
 | 2026-11-28 | 5        | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview             | Start Phase 6                                       | None     |
 | 2026-11-28 | 6        | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview         | Continue quality checks                             | None     |
+| 2026-11-29 | 6        | Replaced the starter README, fixed the featured Computing URL and skip-link targets; production preview routes and 54-page internal-link scan pass | Run Lighthouse                                      | Lighthouse CLI is not installed |

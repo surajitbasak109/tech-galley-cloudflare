@@ -20,12 +20,7 @@ const categorySections = CATEGORIES.map((category) => ({
   title="TechGalley"
   description="Developer-focused news and insight."
 >
-  <main class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
-    <span
-      id="main-content"
-      class="block scroll-mt-(--size-header-height)"
-      aria-hidden="true"
-    ></span>
+  <main id="main-content" class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
 
     {featuredArticle && (
       <section
@@ -60,7 +55,7 @@ const categorySections = CATEGORIES.map((category) => ({
               </a>
               <div class="top-[.6rem] absolute max-w-[92%] flex left-[-.2rem]">
                 <a
-                  href={`/category/${featuredArticle.data.category}`}
+                  href={`/category/${featuredArticle.data.category}/`}
                   class="rounded-tl-none rounded-tr-[448px] rounded-br-[448px] rounded-bl-none inline-block text-ellipsis overflow-hidden whitespace-nowrap [font:1.2rem/1_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-inverse) [background:var(--color-surface-inverse)] [border:var(--border-subtle-thick)] p-[.6rem] hover:[background:var(--color-text-action)] hover:no-underline"
                 >
                   {CATEGORY_LABELS[featuredArticle.data.category]}

@@ -26,7 +26,7 @@ const { articles } = Astro.props;
   title={`Tag: ${tag} | TechGalley`}
   description={`TechGalley articles tagged ${tag}.`}
 >
-  <main class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
+  <main id="main-content" class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
     <h1>Tag: {tag}</h1>
     <ArticleList articles={articles} />
   </main>
