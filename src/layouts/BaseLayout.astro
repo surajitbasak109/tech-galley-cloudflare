@@ -44,24 +44,40 @@ const canonical = new URL(
   <body>
     <a
       class="absolute left-2 top-2 translate-y-[-160%] bg-white px-4 py-2 focus:translate-y-0"
-      href="#content"
+      href="#main-content"
     >
       Skip to content
     </a>
 
     <Navbar />
-    <main
-      class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block"
-      id="content"
-      tabindex="-1"
-    >
-      <slot />
-    </main>
-    <footer class="mx-auto flex w-[min(64rem,90%)] justify-between border-t-2 border-ink py-5">
-      <a class="font-bold text-ink" href="/">
-        TechGalley
-      </a>
-      <a href="/about/">About</a>
+    <slot />
+    <footer class="mt-16 border-t-4 border-accent bg-(--color-surface-footer) text-(--color-text-footer)">
+      <div class="mx-auto grid w-[min(76rem,90%)] gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
+        <div>
+          <a class="font-serif text-3xl font-bold tracking-tight text-ink no-underline" href="/">TechGalley</a>
+          <p class="mt-3 max-w-sm text-lg leading-relaxed text-muted">
+            Developer-focused news and insight. What happened, why it matters, and what to take away.
+          </p>
+        </div>
+        <nav aria-label="Footer categories">
+          <h2 class="mb-4 font-sans text-base font-bold uppercase tracking-widest text-muted">Explore</h2>
+          <ul class="grid list-none grid-cols-2 gap-x-5 gap-y-3 p-0">
+            {CATEGORIES.map((category) => (
+              <li><a class="text-lg text-ink" href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Footer pages">
+          <h2 class="mb-4 font-sans text-base font-bold uppercase tracking-widest text-muted">TechGalley</h2>
+          <ul class="m-0 list-none space-y-3 p-0">
+            <li><a class="text-lg text-ink" href="/about/">About</a></li>
+            <li><a class="text-lg text-ink" href="/rss.xml">RSS feed</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t border-rule">
+        <p class="mx-auto my-0 w-[min(76rem,90%)] py-4 text-base text-muted">© {new Date().getFullYear()} TechGalley</p>
+      </div>
     </footer>
   </body>
 </html>

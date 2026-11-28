@@ -1,5 +1,6 @@
 ---
 import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
+import CategoryIcon from "@/components/CategoryIcon.astro";
 ---
 
 <header
@@ -57,8 +58,9 @@ import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
                     ? "page"
                     : undefined
                 }
-                class="items-center [transition:transform_.2s] [pointer-events:all] mr-8 py-0 px-[.8rem] inline-block [font:1.6rem/var(--size-header-height)_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-nav)"
+                class="inline-flex items-center gap-2 [transition:transform_.2s] [pointer-events:all] mr-8 py-0 px-[.8rem] [font:1.6rem/var(--size-header-height)_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-nav)"
               >
+                <CategoryIcon category={category} class="size-8 shrink-0" />
                 {CATEGORY_LABELS[category]}
               </a>
             </li>

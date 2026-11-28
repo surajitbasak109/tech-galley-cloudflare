@@ -1,8 +1,10 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { CATEGORY_LABELS } from "@/lib/categories";
+import CategoryIcon from "@/components/CategoryIcon.astro";
 import { getPublishedNews } from "@/lib/news";
 
 export const getStaticPaths = (async () => {
@@ -46,37 +48,90 @@ const displayDate = date.toLocaleDateString("en-GB", {
     type="application/ld+json"
     set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
   />
-  <article>
-    <h1>{title}</h1>
-    <p>
-      <time datetime={date.toISOString()}>{displayDate}</time>
-    </p>
-    <p>
-      Category:{" "}
-      <a href={`/category/${category}/`}>{CATEGORY_LABELS[category]}</a>
-    </p>
-    {tags.length > 0 && (
-      <ul aria-label="Tags">
-        {tags.map((tag) => (
-          <li>
-            <a href={`/tag/${tag}/`}>{tag}</a>
+  <main
+    id="main"
+    role="main"
+    class="[background:var(--color-surface-page)]! flex gap-[6.4rem] max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden mx-auto"
+    data-post-type="article"
+  >
+    <div class="w-full max-w-(--size-content-max-width-narrow) mt-[2.4rem]">
+      <article class="relative mb-[2.4rem] max-w-none">
+        <ul class="flex flex-wrap items-center mt-[.8rem]">
+          <li class="inline-flex items-center after:[content:''] after:[background:0_0] after:m-0 after:[font-size:inherit] after:w-[.6rem] after:h-[.6rem] after:[mask:var(--icon-rounded-triangle)_center/contain_no-repeat] after:[-webkit-mask:var(--icon-rounded-triangle)_center/contain_no-repeat] after:bg-(--color-icon-muted) after:my-0 after:mx-[.8rem]">
+            <a
+              href={`/category/${category}/`}
+              class="inline-flex items-center gap-2 [font:1.6rem/1.4_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-muted)"
+            >
+              <CategoryIcon category={category} class="size-8 shrink-0" />
+              {CATEGORY_LABELS[category]}
+            </a>
           </li>
-        ))}
-      </ul>
-    )}
-    {image && (
-      <img
-        src={image}
-        alt={imageAlt}
-        width="1376"
-        height="768"
-        fetchpriority="high"
-        style="width: 100%; height: auto;"
-      />
-    )}
-    <Content />
-    <p>
-      <a href={source}>Read the original source</a>
-    </p>
-  </article>
+        </ul>
+        <h1 class="text-[4.8rem] leading-[1.2] mt-[1.6rem] mx-0 mb-[1.2rem] font-serif font-semibold">
+          {title}
+        </h1>
+        <p class="mt-[1.6rem] mx-0 mb-[2.4rem] text-[16px] leading-normal text-(--color-text-muted)">
+          <time class="leading-normal" datetime={date.toISOString()}>
+            {displayDate}
+          </time>
+        </p>
+
+        <div class="mb-6">
+          {tags.length > 0 && (
+            <div class="flex items-start gap-3" aria-label="Tags">
+              <svg
+                class="mt-1 size-8 shrink-0 text-(--color-text-muted)"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M3 4h7l7 6-6 7-8-7V4Z" />
+                <circle cx="7" cy="8" r="1" />
+              </svg>
+              <ul
+                class="m-0 flex flex-wrap gap-2 p-0"
+                aria-label="Article tags"
+              >
+                {tags.map((tag) => (
+                  <li class="list-none">
+                    <a
+                      class="inline-flex rounded-full border border-(--color-border-default) px-3 py-1 text-[1.4rem] no-underline hover:bg-(--color-surface-subtle) hover:underline"
+                      href={`/tag/${tag}/`}
+                    >
+                      {tag}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div class="ml-0 mr-0 mb-[3.2rem] relative [background:var(--color-surface-media)] overflow-hidden my-[2.4rem] rounded-(--radius-media)">
+          {image && (
+            <Image
+              src={image}
+              alt={imageAlt}
+              width="1376"
+              height="768"
+              fetchpriority="high"
+              class="w-full h-full block aspect-video border-none"
+            />
+          )}
+        </div>
+
+        <div class="ml-[2.6rem] mr-[2.6rem] text-[1.8rem] leading-[1.6]">
+          <Content />
+          <p>
+            <a href={source}>Read the original source</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
 </BaseLayout>

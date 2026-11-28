@@ -1,49 +1,114 @@
 ---
 import { CATEGORY_LABELS } from "@/lib/categories";
+import CategoryIcon from "@/components/CategoryIcon.astro";
+import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
   articles: CollectionEntry<"news">[];
+  initialCount?: number;
 }
 
-const { articles } = Astro.props;
+const { articles, initialCount = articles.length } = Astro.props;
 ---
 
 {articles.length === 0 ? (
   <p class="text-muted">No articles yet.</p>
 ) : (
-  <ul class="m-0 list-none border-t-2 border-ink p-0">
-    {articles.map((article, index) => (
-      <li class="border-b border-rule py-6">
-        {article.data.image && (
-          <a class="mb-4 block" href={`/news/${article.id}/`} tabindex="-1" aria-hidden="true">
-            <img
-              class="block aspect-43/24 h-auto w-full object-cover"
-              src={article.data.image}
-              alt=""
-              width="1376"
-              height="768"
-              loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
-            />
-          </a>
-        )}
-        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-muted">
-          <a class="font-bold" href={`/category/${article.data.category}/`}>
-            {CATEGORY_LABELS[article.data.category]}
-          </a>
-          <time datetime={article.data.date.toISOString()}>
-            {article.data.date.toLocaleDateString("en-GB", {
-              dateStyle: "long",
-              timeZone: "UTC",
-            })}
-          </time>
-        </div>
-        <h2 class="my-2 font-serif text-2xl leading-tight">
-          <a class="text-ink no-underline hover:underline" href={`/news/${article.id}/`}>{article.data.title}</a>
-        </h2>
-        <p class="m-0 max-w-[65ch] text-muted">{article.data.summary}</p>
-      </li>
-    ))}
-  </ul>
+  <>
+    <ul class="[grid-row-gap:var(--space-page-grid-gap-md)] [grid-column-gap:calc(var(--space-page-grid-gap-md)*2)] grid-cols-3 grid article-index">
+      {articles.map((article, index) => (
+        <li
+          class="box-border first:pt-0 first:flex first:relative first:[background:var(--color-surface-card)] [border-bottom:var(--border-subtle)] article-item"
+          data-article-item
+          hidden={index >= initialCount}
+        >
+          <article class="flex-col relative flex items-start gap-[1.6rem] w-full">
+            <div class="flex-none w-full relative aspect-video">
+              {article.data.image && (
+                <>
+                  <a
+                    class="relative block w-full h-auto box-border overflow-hidden aspect-[inherit] [background:var(--color-surface-media)] rounded-(--radius-media) [border:var(--border-subtle)]"
+                    href={`/news/${article.id}/`}
+                    tabindex="-1"
+                    aria-hidden="true"
+                  >
+                    <Image
+                      class="block aspect-43/24 h-auto w-full object-cover"
+                      src={article.data.image}
+                      alt=""
+                      width="1376"
+                      height="768"
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  </a>
+                  <div class="top-[.6rem] absolute max-w-[92%] flex left-[-.2rem]">
+                    <a
+                      class="inline-flex items-center gap-1.5 text-[1.4rem] rounded-tl-none rounded-tr-[448px] rounded-br-[448px] rounded-bl-none text-ellipsis overflow-hidden whitespace-nowrap [font:1.6rem/1_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-inverse) [background:var(--color-surface-inverse)] [border:var(--border-subtle-thick)] px-2 py-1 hover:[background:var(--color-terracota)]"
+                      href={`/category/${article.data.category}/`}
+                    >
+                      <CategoryIcon category={article.data.category} class="size-4 shrink-0" />
+                      {CATEGORY_LABELS[article.data.category]}
+                    </a>
+                  </div>
+                </>
+              )}
+            </div>
+            <div class="flex flex-col box-border pt-0 px-[1.6rem] pb-[2.4rem] w-full flex-1 min-w-0">
+              <h3 class="text-[2.2rem] leading-[1.4] mb-0 mt-[.6rem] order-1 font-serif line-clamp-2">
+                <a
+                  class="text-ink no-underline hover:underline"
+                  href={`/news/${article.id}/`}
+                >
+                  {article.data.title}
+                </a>
+              </h3>
+              <p class="mt-4 [display:-webkit-box] [-webkit-line-clamp:4] line-clamp-4 [-webkit-box-orient:vertical] overflow-hidden flex-none mb-[2.4rem] text-[1.6rem] leading-normal order-3">
+                {article.data.summary}
+              </p>
+              <div class="mt-[1.2rem] order-2 whitespace-nowrap text-ellipsis overflow-hidden">
+                <time
+                  class="text-[1.4rem] whitespace-nowrap text-ellipsis [font:1.2rem/1_var(--type-label-family)] tracking-(--type-label-letter-spacing) [text-transform:var(--type-label-text-transform)] text-(--color-text-muted)"
+                  datetime={article.data.date.toISOString()}
+                >
+                  {article.data.date.toLocaleDateString("en-GB", {
+                    dateStyle: "long",
+                    timeZone: "UTC",
+                  })}
+                </time>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+    {articles.length > initialCount && (
+      <button
+        class="mt-5 rounded-full border-2 border-ink px-5 py-2 font-semibold text-ink hover:bg-ink hover:text-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-focus"
+        type="button"
+        data-load-more
+      >
+        Load more
+      </button>
+    )}
+  </>
 )}
+
+{articles.length > initialCount && <script>
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-load-more]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = button.closest("[data-category-section]");
+        const hiddenArticles = section?.querySelectorAll<HTMLElement>(
+          "[data-article-item][hidden]",
+        );
+        hiddenArticles?.forEach((article, index) => {
+          if (index < 5) article.hidden = false;
+        });
+        if (!section?.querySelector("[data-article-item][hidden]"))
+          button.remove();
+      });
+    });
+</script>}

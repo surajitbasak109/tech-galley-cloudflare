@@ -1,9 +1,9 @@
 ---
-import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import ArticleList from '@/components/ArticleList.astro';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories';
-import { getPublishedNews } from '@/lib/news';
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ArticleList from "@/components/ArticleList.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
+import { getPublishedNews } from "@/lib/news";
 
 export const getStaticPaths = (async () => {
   const all = await getPublishedNews();
@@ -21,7 +21,12 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { label, articles } = Astro.props;
 ---
 
-<BaseLayout title={`${label} news | TechGalley`} description={`TechGalley articles in the ${label} category.`}>
-  <h1>{label}</h1>
-  <ArticleList articles={articles} />
+<BaseLayout
+  title={`${label} news | TechGalley`}
+  description={`TechGalley articles in the ${label} category.`}
+>
+  <main class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
+    <h1>{label}</h1>
+    <ArticleList articles={articles} />
+  </main>
 </BaseLayout>
