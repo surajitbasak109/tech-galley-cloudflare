@@ -1,0 +1,27 @@
+---
+interface Props {
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  thumbnail?: boolean;
+}
+
+const { image, imageAlt, imageCaption, thumbnail = false } = Astro.props;
+const cover = image ?? "/images/review-cover-default.webp";
+---
+
+<figure class:list={{ "mb-8": !thumbnail }}>
+  <img
+    src={cover}
+    alt={image && !thumbnail ? (imageAlt ?? "") : ""}
+    width="1600"
+    height="900"
+    loading={thumbnail ? "lazy" : "eager"}
+    fetchpriority={thumbnail ? undefined : "high"}
+    decoding="async"
+    class="block aspect-video w-full rounded-(--radius-media) border border-rule bg-paper object-cover"
+  />
+  {image && imageCaption && !thumbnail && (
+    <figcaption class="mt-2 text-[1.5rem] leading-relaxed text-muted">{imageCaption}</figcaption>
+  )}
+</figure>

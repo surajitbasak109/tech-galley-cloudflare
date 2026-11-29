@@ -1,11 +1,15 @@
 ---
-title: "Gemini API adds on-demand tool schemas for larger agent toolkits"
-date: 2026-11-27
-summary: "Tool Retrieval, in preview for the Gemini Interactions API, loads tool parameter schemas only when the model selects a tool."
-source: "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/"
-category: "ai"
-tags: ["agent", "ai", "api", "engineering", "model", "schema", "toolkit"]
-draft: false
+title: "ChatGPT"
+date: "2026-11-29"
+summary: "A factual TechGalley review of ChatGPT covering what it does, its plans and limits, how to try it, and one structured prompting exercise with a checkable outcome."
+source: "https://chatgpt.com/pricing/"
+category: "ai-assistants"
+tags: ["prompting"]
+draft: true
+image: "/media/images/chatgpt-structured-prompting-exercise.webp"
+imageAlt: "Illustration showing a messy idea turning into a clear timed plan, practice questions, worked example, and checklist inside a ChatGPT-style workspace"
+imageCaption: "ChatGPT turns a vague request into a structured, checkable plan you can actually edit and use."
+geminiPrompt: "Create a clean, attractive, modern editorial illustration for a ChatGPT tool review. Show a glowing conversational AI workspace in the centre, with a messy thought bubble on the left transforming into a tidy, structured plan on the right: a timed outline, three practice questions, one worked example, and a short checklist. Use soft teal, violet, and warm amber tones, smooth gradients, rounded cards, floating prompt chips, subtle depth, and a calm, premium tech aesthetic. No readable brand logo, no realistic person, no cluttered text. Wide landscape composition, high detail, polished and inviting."
 ---
 
 ## What happened

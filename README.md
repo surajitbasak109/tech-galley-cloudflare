@@ -1,6 +1,6 @@
 # TechGalley
 
-TechGalley is a static technology news site built with Astro and Markdown content collections. It is deployed on Cloudflare at [tech-galley.surajitbasak109.workers.dev](https://tech-galley.surajitbasak109.workers.dev/).
+TechGalley is a static technology news site built with Astro and Markdown content collections. Its production URL on Cloudflare is [tech-galley.surajitbasak.dev](https://tech-galley.surajitbasak.dev/).
 
 ## Requirements
 
@@ -41,13 +41,22 @@ Articles require a title, date, summary, source URL, and category. Tags are opti
 
 The [growth roadmap](docs/tool-reviews/roadmap.md) covers the first reviews, how to work on them with Codex, and when to build a public Tools section.
 
+Save Markdown reviews as `src/content/reviews/<tool-slug>.md` using the [review template](docs/tool-reviews/review-template.md). The Astro build validates `title`, `date` (quoted `YYYY-MM-DD`, when sources were checked), `summary`, `source` (HTTP or HTTPS), and one `category` from the [review categories](src/content/reviews/categories.ts). `tags` default to an empty list and `draft` defaults to `true`. The [metadata prompt](docs/tool-reviews/metadata-prompt.md) generates this frontmatter.
+
+Set `image` to use a custom cover in the Tools list and on the review page. Add `imageAlt` and an optional `imageCaption` for the detail page. `geminiPrompt` is for editors. Omit `image` to use the bundled default cover. Put local files for `/media/images/…` under `public/media/images/` and check that the artwork loads in preview.
+
+Approve the review before setting `draft: false`. Run `pnpm run build` and `pnpm run preview`, then open `/tools/` to check the category and tag filters and follow the link to `/tools/<slug>/`. Drafts are excluded from both routes and the sitemap. The RSS feed contains news articles.
+
 ## Publishing
 
-The site is hosted on Cloudflare Pages and connected to GitHub. The production site updates from pushes to the configured production branch. Check the Cloudflare project settings for the current build command and output directory.
+Cloudflare hosts the site. Check the project's GitHub integration for the production branch, build command, and output directory.
+
+Astro uses the custom domain in `astro.config.mjs` for canonical URLs, the sitemap, and RSS. Keep the sitemap URL in `public/robots.txt` on the same domain.
 
 ## Project structure
 
 - `src/content/news/` — article Markdown files
+- `src/content/reviews/` — tool review Markdown files
 - `src/pages/` — homepage, article, category, tag, About, and 404 routes
 - `src/components/` — reusable Astro components
 - `src/styles/` — global styles and Tailwind CSS

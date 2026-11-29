@@ -1,0 +1,5 @@
+## To upload into remote r2
+pnpm exec wrangler r2 object put tech-galley-assets/images/filename.webp --file media/filename.webp --content-type image/webp --remote
+
+## To download into local r2
+pnpm exec wrangler r2 object put tech-galley-assets/images/filename.webp --file media/filename.webp --content-type image/webp --local

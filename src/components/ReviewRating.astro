@@ -1,0 +1,30 @@
+---
+interface Props {
+  rating?: number;
+  compact?: boolean;
+}
+
+const { rating, compact = false } = Astro.props;
+if (!rating) return null;
+const roundedRating = Math.round(rating);
+const label = `Rated ${rating} out of 5 stars`;
+---
+
+<div class:list={["review-rating", { compact }]} role="img" aria-label={label}>
+  <span class="stars" aria-hidden="true">
+    {Array.from({ length: 5 }, (_, index) => (
+      <span class:list={["star", { active: index < roundedRating }]}>★</span>
+    ))}
+  </span>
+  <span class="score" aria-hidden="true">{rating}<span class="out-of"> / 5</span></span>
+</div>
+
+<style>
+  .review-rating { display:inline-flex; align-items:center; gap:.75rem; color:var(--color-ink); }
+  .stars { display:inline-flex; gap:.12em; color:#a6a9af; font-size:2.1rem; line-height:1; letter-spacing:.01em; }
+  .star.active { color:#e6a700; }
+  .score { color:var(--color-ink); font:700 1.45rem/1 Inter,system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+  .out-of { color:var(--color-text-muted); font-weight:500; }
+  .compact .stars { font-size:1.8rem; }
+  .compact .score { font-size:1.3rem; }
+</style>

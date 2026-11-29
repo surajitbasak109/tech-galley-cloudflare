@@ -22,9 +22,28 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 4     | Design and usability            | Done        | 28/11/2026   |
 | 5     | SEO                             | Done        | 28/11/2026   |
 | 6     | Quality checks                  | In progress |              |
-| 7     | Cloudflare Pages hosting        | Not started |              |
+| 7     | Cloudflare Pages hosting        | In progress |              |
 | 8     | After launch                    | Not started |              |
-| 9     | Tool reviews and skill practice | In progress |              |
+| 9     | Tool review pilot               | In progress |              |
+| 10    | Public Tools directory          | In progress |              |
+| 11    | Learning paths and review upkeep | Not started |              |
+
+## Tool reviews checklist
+
+**Pilot progress** — 0 of 3 tools selected and 0 of 3 reviews approved.
+
+- [x] Prepare the [Meta prompt](docs/tool-reviews/meta-prompt.md), [review template](docs/tool-reviews/review-template.md), and [review tracker](docs/tool-reviews/README.md).
+- [x] Define the 25 [reviews-only categories](src/content/reviews/categories.ts) and classify the ChatGPT example as `ai-assistants`.
+- [x] Add the separate Astro `reviews` collection and validate its frontmatter.
+- [ ] **Next** — Choose the first tool you use regularly and add one everyday task and skill to the tracker.
+- [ ] Research the tool, verify primary sources, and record when you checked them.
+- [ ] Try the task, record the result and one limitation, and draft a reader exercise with an expected result.
+- [ ] Approve your verdict and 1–5 rating. Repeat for two more tools to finish the [pilot](#phase-9-tool-review-pilot).
+- [x] Build the [Tools directory](#phase-10-public-tools-directory) and review detail pages with category and tag filters.
+- [x] Show review-specific cover images or the bundled default cover on both Tools views.
+- [x] Verify that drafts stay out of the index, public pages, and sitemap, and that the news RSS feed stays scoped to news.
+- [ ] Verify that readers can find all three author-approved pilot reviews.
+- [ ] Once enough related reviews are live, connect their exercises into a [learning path](#phase-11-learning-paths-and-review-upkeep).
 
 ## Phase 0: Project setup
 
@@ -71,6 +90,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 4: Design and usability
 
+- [x] Add a colorful, accessible Tools icon and highlighted hover/current-page state to the main navigation.
 - [x] Mobile-friendly layout
 - [x] Readable typography and code blocks
 - [x] Header and footer
@@ -96,6 +116,11 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 6: Quality checks
 
+- [x] Add the TechGalley source parameter to outbound links in generated pages without changing internal links or metadata.
+- [ ] Add article and review actions for Markdown download, PDF print/save, and sharing through Facebook, LinkedIn, WhatsApp, and copy link.
+- [x] Connect the shared actions component to published tool review pages and generate review-specific Markdown downloads.
+- [x] Move the tool review actions above the article and style them as grouped save and share controls.
+- [ ] Verify Markdown download content, print layout, share URLs, and keyboard accessible controls in preview.
 - [x] `pnpm run build` completes without errors
 - [x] `pnpm run preview`: check home, article, category, tag and 404 pages
 - [x] No broken internal routes or fragment links in the production build
@@ -116,9 +141,10 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [ ] Output directory: `dist`
 - [ ] Set the `NODE_VERSION` environment variable to match `.nvmrc`
 - [ ] Deploy
-- [ ] Update `site` and `robots.txt` with the production URL listed in README.md, then push
+- [x] Confirm the custom domain serves the homepage over HTTPS
+- [x] Set the custom production URL in `astro.config.mjs`, `public/robots.txt`, and `README.md`
+- [ ] After deployment, verify the custom domain serves the site and the generated canonical URLs, sitemap, and RSS use that hostname
 - [ ] Push a test branch and check its preview deployment
-- [ ] Optional: connect a custom domain (paid registration), then update both URLs again
 
 **Done when:** the live site works and a push to `main` publishes a new article automatically.
 
@@ -133,14 +159,60 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 **Done when:** the sitemap is accepted and analytics shows visits.
 
-## Phase 9: Tool reviews and skill practice
+## Phase 9: Tool review pilot
 
-- [x] Add the reusable Meta prompt, review tracker, and growth roadmap. Link them from the README.
-- [ ] Test the workflow with three tools the author already uses and approve the reviews.
-- [ ] Agree on the content fields and URLs, then build the public Tools section.
-- [ ] Verify that approved reviews appear in the Tools index and sitemap and that drafts have no public page.
+- [x] Prepare the editorial workflow.
+  - [x] Link the Meta prompt, review tracker, and growth roadmap from the repository README.
+  - [x] Add the reusable Markdown review template and link it from the tracker.
+  - [x] Define the review categories and align the metadata prompt with them.
+- [ ] Produce three pilot reviews.
+  - [ ] Choose three tools and record a workflow and skill for each in the tracker.
+  - [ ] Run the Meta prompt, verify primary sources, and record the platform, version or plan as relevant, and last-checked date.
+  - [ ] Test each workflow and write an exercise with a checkable result and a limitation.
+  - [ ] Record the author's approved verdict and 1–5 rating for each review, link the review, and mark it Approved in the tracker.
 
-**Done when:** readers can find three approved reviews and follow a practice exercise in each. Drafts are excluded from the public site build.
+**Done when:** three author-approved reviews are linked from the tracker, each with verified sources, a hands-on result, and an exercise.
+
+## Phase 10: Public Tools directory
+
+- [x] Define and validate the review metadata.
+  - [x] Load Markdown from `src/content/reviews/` and validate the required fields and review category.
+  - [x] Default missing `tags` to `[]` and missing `draft` to `true`.
+  - [x] Accept optional `image`, `imageAlt`, `imageCaption`, and `geminiPrompt` fields.
+  - [x] Check that the ChatGPT review builds and invalid metadata fails validation.
+- [ ] Build the static Astro pages.
+  - [x] Feature up to five highest-rated published reviews on the homepage, using verification date to break ties.
+  - [x] Generate `/tools/` and `/tools/<slug>/` from one query for reviews with `draft: false`.
+  - [x] Add category and tag filters, a shared navigation link, and a readable list with JavaScript disabled.
+  - [x] Add the AI Assistants category page with published reviews, a beginner workflow, and links from the directory and review breadcrumb.
+  - [x] Style responsive Category and Topic dropdowns, including their selected and keyboard focus states.
+  - [x] Redesign the listing around exercise summaries, verification dates, and topics. Verify shareable filters, keyboard controls, and mobile layout.
+  - [x] Add page metadata, verification date, and source links.
+  - [x] Build a responsive review layout with a contents list and a direct link to the practice exercise.
+  - [x] Style Markdown comparison tables for readable headers, rows, and narrow-screen scrolling.
+  - [x] Validate an optional 1–5 review rating and display it in the first screen of review pages and cards using yellow and gray stars.
+  - [x] Improve code block readability and add per-block copy controls.
+  - [x] Use the supplied cover or the bundled default in both views. Show the custom caption and alt text on review pages.
+  - [ ] Decide whether tool type and rating need dedicated frontmatter fields for display and browsing.
+- [ ] Verify the release.
+  - [x] Check the build, preview routes, mobile layout, and keyboard navigation for the index and detail page.
+  - [x] Verify that both cover variants load on mobile and desktop and the generation prompt stays out of the rendered HTML.
+  - [x] Verify sitemap inclusion for non-drafts, draft exclusion from pages and the sitemap, and a news-only RSS feed.
+  - [ ] Verify that readers can find and complete the exercises in all three author-approved pilot reviews.
+  - [ ] Check live pages after authorized publication and link them from the tracker.
+
+**Done when:** readers can navigate to the three pilot reviews and complete their exercises. The production build excludes drafts from the index, individual pages, sitemap, and RSS.
+
+## Phase 11: Learning paths and review upkeep
+
+- [ ] Publish a first learning path from related reviews.
+  - [ ] Order the exercises and document prerequisites.
+  - [ ] Define how the reader can verify the finished outcome.
+- [ ] Refresh tool reviews when details change.
+  - [ ] Use the tracker to flag stale guidance.
+  - [ ] Recheck the sources and exercise and update the verification date.
+
+**Done when:** one learning path can be completed with published exercises and the tracker records the latest verification date for every review in that path.
 
 ---
 
@@ -159,3 +231,25 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 6        | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview                                        | Continue quality checks                             | None                            |
 | 2026-11-29 | 6        | Replaced the starter README, fixed the featured Computing URL and skip-link targets; production preview routes and 54-page internal-link scan pass | Run Lighthouse                                      | Lighthouse CLI is not installed |
 | 2026-11-29 | 9        | Added the Meta prompt, review tracker, and growth roadmap. Checked Markdown links, built the site, and checked existing routes in preview.         | Pilot a review with a tool the author uses          | None                            |
+| 2026-11-29 | 9        | Added the review template and broke the pilot, public directory, and learning paths into phases with subtasks. Checked Markdown links and built the site. | Choose the pilot tools and confirm the proposed directory routes and fields | None for the pilot |
+| 2026-11-29 | 9        | Reconciled the Tools checklists with the plan and recorded the pilot count, next actions, and release dependencies. | Choose the first tool and an everyday task | Public directory awaits author approval of routes and content fields |
+| 2026-11-29 | 9        | Added a checklist at the top of the progress tracker, with links to the detailed phases. | Choose the first tool and record a task and skill | Public directory awaits author approval of routes and content fields |
+| 2026-11-29 | 9        | Defined 25 review categories, aligned the metadata prompt, and classified the ChatGPT draft as `ai-assistants`. | Validate categories and add browsing in Phase 10 | Public directory awaits author approval of routes and remaining content fields |
+| 2026-11-29 | 10       | Added the reviews collection and aligned the template and docs with the ChatGPT frontmatter. Verified the defaults, rejection of invalid metadata, a clean build, and news pages and RSS in preview. | Confirm the public Tools routes and finish the pilot reviews | Public routes await confirmation |
+| 2026-11-29 | 10       | Built the static Tools index and review pages, added filters and navigation, and verified responsive preview, keyboard access, sitemap, RSS, and draft exclusion. | Finish the three pilot reviews and confirm whether to add type and rating fields | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Added cover metadata and bundled WebP illustrations. Verified the custom and default covers, caption, alt text, and editorial prompt handling in production preview. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Redesigned the Tools listing to highlight what readers can practice. Verified filter combinations, shareable URLs, keyboard use, and the desktop and mobile layouts. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Refined the Browse reviews heading with smaller, bolder type and a purple accent. Verified it in the build and in mobile and desktop preview. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Switched Tools listing headings to self-hosted Inter and bundled its license. Verified the font loads and the layout fits in mobile and desktop preview. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 7        | Confirmed the live custom domain serves the homepage. Updated Astro, robots.txt, and README and verified the new domain in canonical URLs, Open Graph, structured data, sitemap, and RSS in local production preview. | Verify the same outputs after the next authorized deployment | The live homepage still serves the previous canonical URL |
+| 2026-11-29 | 10       | Pointed Astro and the review instructions to `src/content/reviews/` and quoted the FFmpeg draft date. Verified the build, ChatGPT URL, and draft exclusion in preview. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Redesigned the review filters and recorded the project-wide design standard in `AGENTS.md` and `PLAN.md`. Verified touch, keyboard, layout at phone, tablet, and desktop widths, and the native fallback with menu styling disabled. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Redesigned review detail pages with a clear introduction, section links, a practice exercise shortcut, and readable typography. Checked the ChatGPT page at phone, tablet, and desktop widths with JavaScript disabled. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 6        | Added `utm_source=tech-galley` to outbound source and Markdown links at build time. Checked existing query strings, fragments, and generated review links. | Continue quality checks | Lighthouse remains pending |
+| 2026-11-29 | 10       | Styled review Markdown tables with a distinct header, spaced rows, and horizontal scrolling on phones. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 10       | Added the AI Assistants category landing page and linked it from Tools and review breadcrumbs. | Continue the pilot reviews | Author-approved pilot reviews and release checks are pending |
+| 2026-11-29 | 6        | Planned downloads and reader initiated sharing for articles and tool reviews. Added the initial ArticleActions component; page integration and preview checks remain. | Complete actions and verify generated files and sharing links | PDF uses browser print-to-save |
+| 2026-11-29 | 10       | Moved the review share/download toolbar above the content and grouped the controls with platform cues and responsive styling. | Check toolbar at phone and desktop sizes | None |
+| 2026-11-29 | 10       | Increased review code block size and contrast, added spacing and a copy button to each block. | Continue the pilot reviews | None |
+| 2026-11-29 | 4        | Added a gradient tool icon and polished hover/current-page treatment to the Tools navigation link. | Continue quality checks | None |
+| 2026-11-30 | 10       | Added five top-rated published review cards to the homepage, ordered by rating and latest verification date. Build confirmed five cards and correct ordering. | Continue the pilot reviews | None |

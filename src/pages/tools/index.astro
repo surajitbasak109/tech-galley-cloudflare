@@ -1,0 +1,114 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ReviewFilters from "@/components/ReviewFilters.astro";
+import ReviewListingCard from "@/components/ReviewListingCard.astro";
+import { getPublishedReviews } from "@/lib/reviews";
+import "@/styles/review-typography.css";
+
+const reviews = await getPublishedReviews();
+const categories = [...new Set(reviews.map(({ data }) => data.category))].sort();
+const tags = [...new Set(reviews.flatMap(({ data }) => data.tags))].sort();
+const description = "Find tools for the work you do. Try a practical exercise and check your result.";
+const resultLabel = `${reviews.length} ${reviews.length === 1 ? "review" : "reviews"}`;
+---
+
+<BaseLayout title="Tools | TechGalley" description={description}>
+  <main id="main-content" class="w-full pt-(--size-header-height)">
+    <header class="border-b border-(--color-purple-200) bg-(--color-purple-100)">
+      <div class="mx-auto max-w-[112rem] px-6 py-11 sm:px-10 sm:py-15">
+        <h1 class="mb-3 text-[clamp(4rem,8vw,7rem)] leading-none font-semibold text-ink">Tools</h1>
+        <p class="max-w-[58ch] text-[1.8rem] leading-relaxed text-muted sm:text-[2rem]">{description}</p>
+      </div>
+    </header>
+
+    {categories.includes("ai-assistants") && (
+      <div class="mx-auto max-w-[112rem] px-6 pt-8 sm:px-10 sm:pt-10">
+        <a href="/tools/ai-assistants/" class="group flex min-h-[7rem] flex-wrap items-center justify-between gap-3 rounded-xl border border-purple-200 bg-purple-100 px-5 py-4 text-purple-400 hover:border-purple-400 sm:px-7">
+          <span><strong class="block text-[1.7rem] font-semibold text-ink">Explore AI Assistants</strong><span class="text-[1.4rem] text-muted">Reviews and exercises to build a practical workflow</span></span>
+          <span aria-hidden="true" class="text-[2.2rem] transition-transform group-hover:translate-x-1">→</span>
+        </a>
+      </div>
+    )}
+
+    <section id="review-results" aria-labelledby="reviews-heading" class="mx-auto max-w-[112rem] scroll-mt-[calc(var(--size-header-height)+1rem)] px-6 pt-9 pb-8 sm:px-10 sm:pt-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id="reviews-heading" class="border-s-4 border-(--color-purple-400) ps-3 text-[2.6rem] leading-tight font-bold tracking-tight text-ink sm:text-[2.8rem]">Browse reviews</h2>
+        <p id="review-count" role="status" class="text-[1.5rem] text-muted">{resultLabel}</p>
+      </div>
+
+      {reviews.length ? (
+        <>
+          <ReviewFilters {categories} {tags} />
+          <ul class="mt-6 grid gap-5 md:grid-cols-2" aria-label="Tool reviews">
+            {reviews.map((review, index) => <ReviewListingCard {review} featured={index === 0} />)}
+          </ul>
+          <p id="review-empty" class="mt-6 rounded-xl border border-dashed border-rule p-6 text-muted" hidden>No reviews match these filters. Try a different category or topic.</p>
+        </>
+      ) : (
+        <p class="mt-5 text-muted">No tool reviews yet.</p>
+      )}
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  main :global(h1),
+  main :global(h2),
+  main :global(h3) {
+    font-family: Inter, system-ui, sans-serif;
+  }
+</style>
+
+<script>
+  const filters = document.querySelector<HTMLElement>("#review-filters");
+  const category = document.querySelector<HTMLSelectElement>("#review-category");
+  const tag = document.querySelector<HTMLSelectElement>("#review-tag");
+  const count = document.querySelector<HTMLElement>("#review-count");
+  const empty = document.querySelector<HTMLElement>("#review-empty");
+  const reset = document.querySelector<HTMLButtonElement>("#review-reset");
+  const reviews = document.querySelectorAll<HTMLElement>("[data-review-category]");
+
+  if (filters && category && count && empty && reset) {
+    const url = new URL(location.href);
+    category.value = url.searchParams.get("category") ?? "";
+    if (category.selectedIndex < 0) category.selectedIndex = 0;
+    if (tag) {
+      tag.value = url.searchParams.get("tag") ?? "";
+      if (tag.selectedIndex < 0) tag.selectedIndex = 0;
+    }
+
+    const updateResults = () => {
+      const selectedCategory = category.value;
+      const selectedTag = tag?.value;
+      let visibleCount = 0;
+      for (const review of reviews) {
+        const matchesCategory = !selectedCategory || review.dataset.reviewCategory === selectedCategory;
+        const matchesTag = !selectedTag || review.dataset.reviewTags?.split(" ").includes(selectedTag);
+        review.hidden = !(matchesCategory && matchesTag);
+        if (!review.hidden) visibleCount++;
+      }
+      count.textContent = `${visibleCount} ${visibleCount === 1 ? "review" : "reviews"}`;
+      empty.hidden = visibleCount !== 0;
+      reset.disabled = !selectedCategory && !selectedTag;
+    };
+
+    const applyFilters = () => {
+      url.searchParams.delete("category");
+      url.searchParams.delete("tag");
+      if (category.value) url.searchParams.set("category", category.value);
+      if (tag?.value) url.searchParams.set("tag", tag.value);
+      history.replaceState(history.state, "", url);
+      updateResults();
+    };
+
+    filters.addEventListener("change", applyFilters);
+    reset.addEventListener("click", () => {
+      category.value = "";
+      if (tag) tag.value = "";
+      applyFilters();
+      category.focus();
+    });
+    filters.hidden = false;
+    updateResults();
+  }
+</script>

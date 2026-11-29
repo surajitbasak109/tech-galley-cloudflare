@@ -45,12 +45,15 @@ Target layout. Create files only when their phase needs them.
 src/
   content.config.ts
   content/news/          # articles (.md)
+  content/reviews/       # tool reviews (.md)
   layouts/BaseLayout.astro
   components/
   pages/
     index.astro
     404.astro
     news/[id].astro
+    tools/index.astro
+    tools/[...slug].astro
     category/[category].astro
     tag/[tag].astro
 public/                  # robots.txt, favicon
@@ -59,13 +62,20 @@ docs/article-template.md
 
 ## Content rules
 
-Required metadata: `title`, `date`, `summary`, `source`, `category`. Optional: `tags` (default empty), `draft` (default false).
+News requires `title`, `date`, `summary`, `source`, and `category`. Its `tags` default to an empty list, and `draft` defaults to `false`.
 
-- `category` is one of: `ai`, `web`, `cloud`, `devtools`, `security`
+- For news, choose a `category` from [`CATEGORIES`](src/lib/categories.ts).
 - `tags` are lowercase and hyphenated, for example `node-js`
 - File names are short, lowercase and hyphenated
 - Drafts must not appear in pages, lists, the sitemap or RSS
 - The schema in `src/content.config.ts` is authoritative. If it changes, update the template and docs.
+
+### Tool reviews
+
+- The `reviews` collection loads Markdown from `src/content/reviews/` and requires `title`, `date`, `summary`, `source`, and `category`. Quote `date` as `YYYY-MM-DD` and use the day sources were checked. `tags` default to an empty list, and `draft` defaults to `true`.
+- Choose one `category` from [`REVIEW_CATEGORIES`](src/content/reviews/categories.ts) and keep the [metadata prompt](docs/tool-reviews/metadata-prompt.md) in sync. Keep `/category/` routes scoped to news.
+- Reviews support optional `image`, `imageAlt`, `imageCaption`, and `geminiPrompt` metadata. Use `ReviewCover` for the index and detail pages, and keep `geminiPrompt` out of public page output.
+- Use `getPublishedReviews()` for the Tools index and review routes so drafts are excluded from both and from the sitemap. Keep the news RSS feed scoped to the `news` collection.
 
 ### Editorial rules
 
@@ -82,6 +92,12 @@ Required metadata: `title`, `date`, `summary`, `source`, `category`. Optional: `
 - Use TypeScript and avoid `any`.
 - Use semantic HTML, mobile-first CSS and accessible links and headings.
 - Check the installed Astro version and its documentation before using an API.
+
+## Design standard
+
+- Make every TechGalley interface look professional, polished, and consistent with the site's editorial identity. Give readers a clear visual hierarchy and make it easy to find information, learn, and act.
+- Use established sites and design systems as references for interaction patterns. Adapt their ideas to TechGalley's own typography, palette, and layout.
+- Design for phones, tablets, and desktops. Check the affected pages in preview with narrow and wide viewports and confirm readable text, touch targets, visible focus, and keyboard navigation.
 
 ## SEO rules
 

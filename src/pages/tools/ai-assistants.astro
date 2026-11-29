@@ -1,0 +1,65 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ReviewListingCard from "@/components/ReviewListingCard.astro";
+import { getPublishedReviews } from "@/lib/reviews";
+import "@/styles/review-typography.css";
+
+const reviews = (await getPublishedReviews()).filter(
+  ({ data }) => data.category === "ai-assistants",
+);
+const description = "Explore practical AI assistant reviews, learn a repeatable workflow, and check what each tool can help you do.";
+---
+
+<BaseLayout title="AI Assistants | TechGalley" description={description}>
+  <main id="main-content" class="w-full pt-(--size-header-height)">
+    <header class="border-b border-purple-200 bg-purple-100">
+      <div class="mx-auto max-w-[112rem] px-6 pt-6 pb-12 sm:px-10 sm:pt-8 sm:pb-16">
+        <nav aria-label="Breadcrumb" class="mb-8 text-[1.45rem] font-semibold text-purple-400">
+          <a href="/tools/" class="inline-flex min-h-[4.4rem] items-center underline decoration-purple-200 hover:decoration-current">Tools</a>
+          <span aria-hidden="true" class="mx-2 text-muted">/</span>
+          <span aria-current="page">AI Assistants</span>
+        </nav>
+        <div class="grid gap-8 md:grid-cols-[minmax(0,1.35fr)_minmax(24rem,.65fr)] md:items-end md:gap-12">
+          <div>
+            <p class="mb-3 text-[1.4rem] font-bold uppercase tracking-[.12em] text-purple-400">Tools / Learning category</p>
+            <h1 class="review-heading max-w-[14ch] text-[clamp(4rem,8vw,7.2rem)] leading-[.98] font-semibold tracking-tight text-ink">AI Assistants</h1>
+            <p class="mt-5 max-w-[57ch] text-[1.8rem] leading-relaxed text-muted sm:text-[2rem]">{description}</p>
+            <a href="#reviews" class="mt-7 inline-flex min-h-[4.4rem] items-center gap-3 rounded-lg bg-purple-400 px-5 text-[1.5rem] font-semibold text-white no-underline hover:bg-ink">Browse reviews <span aria-hidden="true">↓</span></a>
+          </div>
+          <aside class="rounded-2xl border border-purple-200 bg-white/80 p-6 sm:p-7" aria-labelledby="start-title">
+            <h2 id="start-title" class="review-heading text-[2rem] font-semibold text-ink">A good way to begin</h2>
+            <ol class="mt-4 grid gap-3 text-[1.55rem] leading-relaxed text-muted">
+              <li><strong class="text-ink">01 · Choose a task.</strong> Start with something you can check yourself.</li>
+              <li><strong class="text-ink">02 · Try the exercise.</strong> Adapt the example to your own goal.</li>
+              <li><strong class="text-ink">03 · Review the result.</strong> Check sources, accuracy, and what you learned.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <section id="reviews" aria-labelledby="reviews-title" class="mx-auto max-w-[112rem] scroll-mt-[calc(var(--size-header-height)+2rem)] px-6 py-12 sm:px-10 sm:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
+        <div>
+          <p class="mb-2 text-[1.35rem] font-bold uppercase tracking-[.12em] text-purple-400">Read · practice · improve</p>
+          <h2 id="reviews-title" class="review-heading text-[clamp(2.7rem,4vw,3.6rem)] leading-tight font-semibold text-ink">AI assistant reviews</h2>
+        </div>
+        <p class="text-[1.5rem] text-muted">{reviews.length} {reviews.length === 1 ? "review" : "reviews"}</p>
+      </div>
+      {reviews.length > 0 ? (
+        <ul class="mt-7 grid gap-5 md:grid-cols-2" aria-label="Published AI assistant reviews">
+          {reviews.map((review, index) => <ReviewListingCard {review} featured={index === 0} />)}
+        </ul>
+      ) : (
+        <div class="mt-7 rounded-2xl border border-dashed border-rule bg-white p-7">
+          <p class="text-[1.65rem] text-muted">No AI assistant reviews are published yet. Explore the full Tools directory while this category grows.</p>
+        </div>
+      )}
+      <a href="/tools/" class="mt-8 inline-flex min-h-[4.4rem] items-center text-[1.5rem] font-semibold text-purple-400 underline decoration-purple-200 hover:decoration-current">Explore all tools <span aria-hidden="true" class="ml-2">→</span></a>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .review-heading { font-family: Inter, system-ui, sans-serif; }
+</style>

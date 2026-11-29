@@ -1,17 +1,40 @@
 // @ts-check
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
+import { tagExternalAnchors } from "./src/lib/outbound-links.mjs";
 
 const outDir = "./dist/";
 
+function tagOutboundLinks() {
+  return {
+    name: "tech-galley-outbound-links",
+    hooks: {
+      "astro:build:done"({ dir }) {
+        function visit(directory) {
+          for (const entry of readdirSync(directory, { withFileTypes: true })) {
+            const path = new URL(entry.name + (entry.isDirectory() ? "/" : ""), directory);
+            if (entry.isDirectory()) visit(path);
+            else if (entry.name.endsWith(".html")) {
+              const html = readFileSync(path, "utf8");
+              writeFileSync(path, tagExternalAnchors(html));
+            }
+          }
+        }
+        visit(dir);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   adapter: cloudflare(),
-  site: "https://tech-galley.surajitbasak109.workers.dev",
+  site: "https://tech-galley.surajitbasak.dev",
   outDir,
   integrations: [
+    tagOutboundLinks(),
     sitemap({
       filter(page) {
         const { pathname } = new URL(page);

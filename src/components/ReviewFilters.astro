@@ -1,0 +1,233 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatReviewCategory } from "@/lib/reviews";
+
+interface Props {
+  categories: CollectionEntry<"reviews">["data"]["category"][];
+  tags: string[];
+}
+
+const { categories, tags } = Astro.props;
+const fields = [
+  {
+    id: "review-category",
+    label: "Category",
+    all: "All categories",
+    options: categories.map((value) => ({ value, label: formatReviewCategory(value) })),
+  },
+  ...(tags.length ? [{
+    id: "review-tag",
+    label: "Topic",
+    all: "All topics",
+    options: tags.map((value) => ({ value, label: value.replaceAll("-", " ") })),
+  }] : []),
+];
+---
+
+<div id="review-filters" role="group" aria-label="Filter reviews" class="filter-bar mt-5" hidden>
+  <div class="filter-fields">
+    {fields.map(({ id, label, all, options }) => (
+      <div class="min-w-0">
+        <label for={id} class="mb-2 block text-[1.35rem] font-semibold text-ink">{label}</label>
+        <div class="select-field">
+          <select id={id} class="filter-select">
+            <option value="">{all}</option>
+            {options.map(({ value, label }) => <option value={value}>{label}</option>)}
+          </select>
+        </div>
+      </div>
+    ))}
+  </div>
+  <button id="review-reset" type="button" class="filter-reset" disabled>Clear filters</button>
+</div>
+
+<style>
+  .filter-bar {
+    display: grid;
+    align-items: end;
+    gap: 1.2rem;
+    padding: 1.4rem;
+    border: 1px solid var(--color-border-default);
+    border-radius: 1.2rem;
+    background: #faf9fc;
+    font-family: Inter, system-ui, sans-serif;
+  }
+
+  .filter-fields {
+    display: grid;
+    gap: 1.2rem;
+    min-width: 0;
+  }
+
+  .select-field {
+    position: relative;
+  }
+
+  .select-field::after {
+    position: absolute;
+    inset-inline-end: 1.4rem;
+    top: 50%;
+    width: 1.4rem;
+    height: 1.4rem;
+    background: var(--color-purple-400);
+    mask: url("/techgalley-chevron-down.svg") center / contain no-repeat;
+    transform: translateY(-50%);
+    pointer-events: none;
+    content: "";
+  }
+
+  .filter-select {
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-height: 4.4rem;
+    padding: 0.75rem 3.6rem 0.75rem 1.3rem;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.8rem;
+    background: white;
+    color: var(--color-ink);
+    font-size: 1.6rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .filter-select:hover,
+  .filter-select:has(option:checked:not([value=""])) {
+    border-color: var(--color-purple-400);
+  }
+
+  .filter-select:has(option:checked:not([value=""])) {
+    background: var(--color-purple-100);
+    color: var(--color-purple-400);
+  }
+
+  .filter-reset {
+    justify-self: start;
+    min-height: 4.4rem;
+    padding-inline: 1.3rem;
+    border: 1px solid var(--color-purple-200);
+    border-radius: 0.8rem;
+    background: white;
+    color: var(--color-purple-400);
+    font-size: 1.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-reset:enabled:hover {
+    background: var(--color-purple-100);
+  }
+
+  .filter-reset:disabled {
+    border-color: var(--color-border-default);
+    background: transparent;
+    color: var(--color-muted);
+    cursor: default;
+  }
+
+  @media (min-width: 420px) {
+    .filter-fields:has(> :nth-child(2)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 620px) {
+    .filter-bar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.6rem;
+      padding: 1.6rem;
+    }
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    .filter-select,
+    .filter-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .select-field::after {
+      content: none;
+    }
+
+    .filter-select {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-inline-end: 1.3rem;
+    }
+
+    .filter-select::picker-icon {
+      flex: none;
+      width: 1.4rem;
+      height: 1.4rem;
+      background: var(--color-purple-400);
+      mask: url("/techgalley-chevron-down.svg") center / contain no-repeat;
+      content: "";
+    }
+
+    .filter-select:open::picker-icon {
+      transform: rotate(180deg);
+    }
+
+    .filter-select::picker(select) {
+      box-sizing: border-box;
+      min-width: anchor-size(width);
+      max-width: calc(100vw - 4rem);
+      max-height: min(34rem, 52dvh);
+      margin-block: 0.5rem;
+      overflow: auto;
+      padding: 0.4rem;
+      border: 1px solid var(--color-purple-200);
+      border-radius: 0.9rem;
+      background: white;
+      color: var(--color-ink);
+      box-shadow: 0 0.6rem 1.8rem #29183720;
+    }
+
+    .filter-select option {
+      min-height: 4.4rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.55rem;
+      gap: 0.75rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .filter-select option:hover,
+    .filter-select option:focus-visible {
+      background: var(--color-surface-subtle);
+    }
+
+    .filter-select option:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: -2px;
+    }
+
+    .filter-select option:checked {
+      background: var(--color-purple-100);
+      color: var(--color-purple-400);
+      font-weight: 600;
+    }
+
+    .filter-select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .select-field::after {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
+
+    .filter-select::picker-icon {
+      background: ButtonText;
+      forced-color-adjust: none;
+    }
+  }
+</style>

@@ -2,6 +2,8 @@
 
 Help readers answer two questions about a tool they could use every day. Is it worth trying, and what can they learn by using it?
 
+The tasks and completion checks for the pilot, directory, and learning paths are in the [project plan](../../PLAN.md#phase-9-tool-review-pilot). Track individual reviews in the [review tracker](README.md).
+
 ## 1. Test the format with three tools
 
 Start with tools you already use. Pick one from your operating system or productivity workflow, one from development or DevOps, and one from SaaS, AI, or IoT. Give each review a task you actually do, such as organizing a workspace, diagnosing a failed build, or testing how clearly an AI summary explains a topic. End each review with one exercise a reader can complete and an outcome they can check.
@@ -10,7 +12,7 @@ Start with tools you already use. Pick one from your operating system or product
 
 ## 2. Build the public Tools section
 
-Use the pilot to decide which fields matter and agree on the public URLs. Start with a static index and an individual page for each approved review. Let readers browse by skill and tool type. Show the last-checked date on each review so readers can judge how recent the guidance is. Test navigation, metadata, the sitemap, and draft visibility before release.
+The static index at `/tools/` lists reviews with `draft: false`, with an individual page at `/tools/<slug>/`. Readers can filter by category and tag and see the last-checked date on each review. Use the pilot to decide whether tool type and the author's rating need their own fields. Test navigation, metadata, the sitemap, and draft visibility before release.
 
 **Ready for the next step when** readers can find the three pilot reviews from the Tools index and follow the exercises, and the tracker links to the live reviews.
 

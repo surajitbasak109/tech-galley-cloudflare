@@ -6,6 +6,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { CATEGORY_LABELS } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon.astro";
 import { getPublishedNews } from "@/lib/news";
+import { withTechGalleySource } from "@/lib/outbound-links.mjs";
 
 export const getStaticPaths = (async () => {
   const articles = await getPublishedNews();
@@ -129,7 +130,7 @@ const displayDate = date.toLocaleDateString("en-GB", {
         <div class="ml-[2.6rem] mr-[2.6rem] text-[1.8rem] leading-[1.6]">
           <Content />
           <p>
-            <a href={source}>Read the original source</a>
+            <a href={withTechGalleySource(source)}>Read the original source</a>
           </p>
         </div>
       </article>
