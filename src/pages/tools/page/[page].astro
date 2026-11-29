@@ -1,0 +1,57 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ReviewListingCard from "@/components/ReviewListingCard.astro";
+import { getPublishedReviews } from "@/lib/reviews";
+import "@/styles/review-typography.css";
+
+export const getStaticPaths = (async () => {
+  const pageSize = 10;
+  const reviews = await getPublishedReviews();
+  const pageCount = Math.ceil(reviews.length / pageSize);
+  return Array.from({ length: Math.max(0, pageCount - 1) }, (_, index) => {
+    const page = index + 2;
+    const start = index * pageSize + pageSize;
+    return {
+      params: { page: String(page) },
+      props: {
+        page,
+        pageSize,
+        total: reviews.length,
+        reviews: reviews.slice(start, start + pageSize),
+      },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { page, pageSize: size, total, reviews } = Astro.props;
+const start = (page - 1) * size + 1;
+const end = Math.min(page * size, total);
+const remaining = total - end;
+---
+
+<BaseLayout title={`Tools — Page ${page} | TechGalley`} description="Browse practical tool reviews and exercises.">
+  <main id="main-content" class="w-full pt-(--size-header-height)">
+    <header class="border-b border-purple-200 bg-purple-100">
+      <div class="mx-auto max-w-[112rem] px-6 py-10 sm:px-10 sm:py-14">
+        <a class="inline-flex min-h-[4.4rem] items-center text-[1.45rem] font-semibold text-purple-400 underline" href="/tools/">← All tools</a>
+        <h1 class="review-heading mt-3 text-[clamp(3.6rem,7vw,6rem)] leading-tight font-semibold text-ink">Browse reviews</h1>
+        <p class="mt-2 text-[1.6rem] text-muted">Showing {start}–{end} of {total} reviews · {remaining} remaining</p>
+      </div>
+    </header>
+    <section class="mx-auto max-w-[112rem] px-6 py-8 sm:px-10 sm:py-12" aria-label="Tool reviews">
+      <ul class="grid gap-5 md:grid-cols-2">
+        {reviews.map((review) => <ReviewListingCard {review} />)}
+      </ul>
+      <nav class="mt-8 flex items-center justify-center gap-4" aria-label="Review pages">
+        <a class="inline-flex min-h-[4.4rem] items-center rounded-lg border border-rule px-4 text-[1.45rem] font-semibold text-ink hover:border-purple-400 hover:bg-purple-100" href={page === 2 ? "/tools/" : `/tools/page/${page - 1}/`}>← Previous</a>
+        <span class="rounded-lg border border-purple-200 bg-purple-100 px-4 py-3 text-[1.45rem] font-semibold text-purple-400" aria-current="page">{page}</span>
+        {remaining > 0 && <a class="inline-flex min-h-[4.4rem] items-center rounded-lg border border-rule px-4 text-[1.45rem] font-semibold text-ink hover:border-purple-400 hover:bg-purple-100" href={`/tools/page/${page + 1}/`}>Next <span aria-hidden="true" class="ml-2">→</span></a>}
+      </nav>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .review-heading { font-family: Inter, system-ui, sans-serif; }
+</style>

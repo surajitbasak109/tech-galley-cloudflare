@@ -182,6 +182,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
   - [x] Check that the ChatGPT review builds and invalid metadata fails validation.
 - [ ] Build the static Astro pages.
   - [x] Feature up to five highest-rated published reviews on the homepage, using verification date to break ties.
+  - [x] Paginate the Tools directory into static pages of 10 and show the number displayed and remaining.
   - [x] Generate `/tools/` and `/tools/<slug>/` from one query for reviews with `draft: false`.
   - [x] Add category and tag filters, a shared navigation link, and a readable list with JavaScript disabled.
   - [x] Add the AI Assistants category page with published reviews, a beginner workflow, and links from the directory and review breadcrumb.
@@ -253,3 +254,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-29 | 10       | Increased review code block size and contrast, added spacing and a copy button to each block. | Continue the pilot reviews | None |
 | 2026-11-29 | 4        | Added a gradient tool icon and polished hover/current-page treatment to the Tools navigation link. | Continue quality checks | None |
 | 2026-11-30 | 10       | Added five top-rated published review cards to the homepage, ordered by rating and latest verification date. Build confirmed five cards and correct ordering. | Continue the pilot reviews | None |
+| 2026-11-30 | 10       | Added static Tools pagination at 10 reviews per page, with visible review counts and previous/next links. | Review pagination with a larger review collection | None |

@@ -174,6 +174,7 @@ Dashboard labels can change, so follow the closest match.
 - Build the Astro pages.
   - Feature up to five published rated reviews on the homepage, ordered by rating and then verification date, without client-side fetching.
   - Generate `/tools/` and `/tools/<slug>/` from the same query for reviews with `draft: false`.
+  - Paginate the Tools directory into static pages of 10 reviews, with visible shown/total/remaining counts and keyboard-accessible previous/next links.
   - Add category and tag filters to the index and link to Tools from the shared navigation. Keep the review list accessible without JavaScript.
   - Add an `/tools/ai-assistants/` learning category page that lists published reviews and provides a clear path from the Tools index and review breadcrumb.
   - Give the Category and Topic dropdowns a responsive layout, clear selected and focus states, and native keyboard and touch behavior. Style the menu where the browser supports it.
