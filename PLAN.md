@@ -98,7 +98,7 @@ draft: true
 - `NewsArticle` structured data on article pages
 - Sitemap: `pnpm astro add sitemap`
 - `public/robots.txt` pointing to the sitemap
-- RSS feed using `@astrojs/rss`
+- RSS feed using `@astrojs/rss` for published news and tool reviews
 - `noindex, follow` on tag pages with fewer than three articles
 - Exclude those tag pages from the sitemap
 
@@ -189,7 +189,7 @@ Dashboard labels can change, so follow the closest match.
 - Verify the release.
   - Build and preview the index, an approved review, and a draft URL. Check mobile layout and keyboard navigation.
   - Preview one review with a custom cover and one without. Verify that both images load, the custom caption renders, and the generation prompt stays out of the page.
-  - Verify that approved review URLs appear in the sitemap, drafts have no page or sitemap entry, and the news RSS feed stays focused on news.
+  - Verify that approved review URLs appear in the sitemap and shared RSS feed, drafts have no page, sitemap, or feed entry, and RSS items from both collections sort by date.
   - After authorized publication, check the live pages and link them from the tracker.
 
 **Done when:** readers can navigate to the three pilot reviews and complete their exercises. The production build excludes drafts from the index, individual pages, sitemap, and RSS.

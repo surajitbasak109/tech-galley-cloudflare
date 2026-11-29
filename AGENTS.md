@@ -75,7 +75,7 @@ News requires `title`, `date`, `summary`, `source`, and `category`. Its `tags` d
 - The `reviews` collection loads Markdown from `src/content/reviews/` and requires `title`, `date`, `summary`, `source`, and `category`. Quote `date` as `YYYY-MM-DD` and use the day sources were checked. `tags` default to an empty list, and `draft` defaults to `true`.
 - Choose one `category` from [`REVIEW_CATEGORIES`](src/content/reviews/categories.ts) and keep the [metadata prompt](docs/tool-reviews/metadata-prompt.md) in sync. Keep `/category/` routes scoped to news.
 - Reviews support optional `image`, `imageAlt`, `imageCaption`, and `geminiPrompt` metadata. Use `ReviewCover` for the index and detail pages, and keep `geminiPrompt` out of public page output.
-- Use `getPublishedReviews()` for the Tools index and review routes so drafts are excluded from both and from the sitemap. Keep the news RSS feed scoped to the `news` collection.
+- Use `getPublishedReviews()` for the Tools index, review routes, and RSS feed so drafts are excluded from public pages, sitemap, and RSS. The RSS feed contains both news and tool reviews.
 
 ### Editorial rules
 

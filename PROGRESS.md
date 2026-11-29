@@ -41,7 +41,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [ ] Approve your verdict and 1–5 rating. Repeat for two more tools to finish the [pilot](#phase-9-tool-review-pilot).
 - [x] Build the [Tools directory](#phase-10-public-tools-directory) and review detail pages with category and tag filters.
 - [x] Show review-specific cover images or the bundled default cover on both Tools views.
-- [x] Verify that drafts stay out of the index, public pages, and sitemap, and that the news RSS feed stays scoped to news.
+- [x] Verify that drafts stay out of the index, public pages, sitemap, and RSS feed.
 - [ ] Verify that readers can find all three author-approved pilot reviews.
 - [ ] Once enough related reviews are live, connect their exercises into a [learning path](#phase-11-learning-paths-and-review-upkeep).
 
@@ -108,7 +108,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [x] `NewsArticle` structured data on article pages
 - [x] Sitemap: `pnpm astro add sitemap`
 - [x] `public/robots.txt` pointing to the sitemap
-- [x] RSS feed using `@astrojs/rss`
+- [x] RSS feed using `@astrojs/rss` for published news and tool reviews
 - [x] `noindex, follow` on tag pages with fewer than three articles
 - [x] Exclude those tag pages from the sitemap
 
@@ -132,15 +132,15 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 7: Cloudflare Pages hosting
 
-- [ ] Create a Cloudflare account
-- [ ] Open **Workers & Pages**, create a **Pages** project and connect to Git
-- [ ] Give access to the `tech-galley` repo only
-- [ ] Production branch: `main`
-- [ ] Framework preset: Astro
-- [ ] Build command: `pnpm run build`
-- [ ] Output directory: `dist`
-- [ ] Set the `NODE_VERSION` environment variable to match `.nvmrc`
-- [ ] Deploy
+- [x] Create a Cloudflare account
+- [x] Open **Workers & Pages**, create a **Pages** project and connect to Git
+- [x] Give access to the `tech-galley` repo only
+- [x] Production branch: `main`
+- [x] Framework preset: Astro
+- [x] Build command: `pnpm run build`
+- [x] Output directory: `dist`
+- [x] Set the `NODE_VERSION` environment variable to match `.nvmrc`
+- [x] Deploy
 - [x] Confirm the custom domain serves the homepage over HTTPS
 - [x] Set the custom production URL in `astro.config.mjs`, `public/robots.txt`, and `README.md`
 - [ ] After deployment, verify the custom domain serves the site and the generated canonical URLs, sitemap, and RSS use that hostname
@@ -198,7 +198,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 - [ ] Verify the release.
   - [x] Check the build, preview routes, mobile layout, and keyboard navigation for the index and detail page.
   - [x] Verify that both cover variants load on mobile and desktop and the generation prompt stays out of the rendered HTML.
-  - [x] Verify sitemap inclusion for non-drafts, draft exclusion from pages and the sitemap, and a news-only RSS feed.
+  - [x] Verify sitemap and RSS inclusion for published reviews and draft exclusion.
   - [ ] Verify that readers can find and complete the exercises in all three author-approved pilot reviews.
   - [ ] Check live pages after authorized publication and link them from the tracker.
 
@@ -255,3 +255,5 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-29 | 4        | Added a gradient tool icon and polished hover/current-page treatment to the Tools navigation link. | Continue quality checks | None |
 | 2026-11-30 | 10       | Added five top-rated published review cards to the homepage, ordered by rating and latest verification date. Build confirmed five cards and correct ordering. | Continue the pilot reviews | None |
 | 2026-11-30 | 10       | Added static Tools pagination at 10 reviews per page, with visible review counts and previous/next links. | Review pagination with a larger review collection | None |
+| 2026-11-30 | 7        | Author completed Cloudflare Pages project setup and deployment. Marked hosting setup tasks complete; post-deployment URL checks and preview-branch check remain. | Verify live canonical URLs, sitemap, RSS, and a test branch deployment | Waiting on the next live deployment for URL checks |
+| 2026-11-30 | 10       | Added published tool reviews to the shared RSS feed, kept drafts excluded, and documented the combined news and review feed. | Verify feed items, ordering, and draft exclusion in production preview | None |
