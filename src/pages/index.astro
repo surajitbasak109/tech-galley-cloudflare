@@ -4,9 +4,20 @@ import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
 import { getPublishedNews } from "@/lib/news";
+import ReviewListingCard from "@/components/ReviewListingCard.astro";
+import { getPublishedReviews } from "@/lib/reviews";
 
 const allArticles = await getPublishedNews();
 const featuredArticle = allArticles[0];
+const featuredReviews = (await getPublishedReviews())
+  .filter(({ data }) => data.rating != null)
+  .sort(
+    (a, b) =>
+      (b.data.rating ?? 0) - (a.data.rating ?? 0) ||
+      b.data.date.localeCompare(a.data.date) ||
+      a.data.title.localeCompare(b.data.title),
+  )
+  .slice(0, 5);
 const categorySections = CATEGORIES.map((category) => ({
   category,
   label: CATEGORY_LABELS[category],
@@ -20,8 +31,10 @@ const categorySections = CATEGORIES.map((category) => ({
   title="TechGalley"
   description="Developer-focused news and insight."
 >
-  <main id="main-content" class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block">
-
+  <main
+    id="main-content"
+    class="my-0 mx-auto max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden block"
+  >
     {featuredArticle && (
       <section
         class="mb-12 pt-(--space-page-margin-y)"
@@ -82,6 +95,45 @@ const categorySections = CATEGORIES.map((category) => ({
               })}
             </time>
           </div>
+        </ul>
+      </section>
+    )}
+
+    {featuredReviews.length > 0 && (
+      <section class="mb-12" aria-labelledby="featured-tools-heading">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="mb-1 text-[1.2rem] font-bold uppercase tracking-[.12em] text-accent">
+              Author picks
+            </p>
+            <h2
+              id="featured-tools-heading"
+              class="mt-0 text-[3.2rem] leading-tight font-semibold"
+            >
+              Featured tools
+            </h2>
+            <p class="mt-2 max-w-[60ch] text-[1.5rem] text-muted">
+              Top-rated reviews, with recently checked tools shown first when
+              ratings match.
+            </p>
+          </div>
+          <a
+            class="inline-flex min-h-[4.4rem] items-center text-[1.5rem] font-semibold text-accent"
+            href="/tools/"
+          >
+            Browse all tools{" "}
+            <span aria-hidden="true" class="ml-2">
+              →
+            </span>
+          </a>
+        </div>
+        <ul
+          class="grid gap-5 md:grid-cols-2"
+          aria-label="Top-rated tool reviews"
+        >
+          {featuredReviews.map((review, index) => (
+            <ReviewListingCard {review} featured={index === 0} />
+          ))}
         </ul>
       </section>
     )}
