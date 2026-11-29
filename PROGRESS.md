@@ -13,18 +13,18 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Status
 
-| Phase | Name                     | Status      | Completed on |
-| ----- | ------------------------ | ----------- | ------------ |
-| 0     | Project setup            | Done        | 28/11/2026   |
-| 1     | Content model            | Done        | 28/11/2026   |
-| 2     | Core pages               | Done        | 28/11/2026   |
-| 3     | Categories and tags      | Done        | 28/11/2026   |
-| 4     | Design and usability     | Done        | 28/11/2026   |
-| 5     | SEO                      | Done        | 28/11/2026   |
-| 6     | Quality checks           | In progress |              |
-| 7     | Cloudflare Pages hosting | Not started |              |
-| 8     | After launch             | Not started |              |
-| 9     | Tool reviews and skill practice | In progress |       |
+| Phase | Name                            | Status      | Completed on |
+| ----- | ------------------------------- | ----------- | ------------ |
+| 0     | Project setup                   | Done        | 28/11/2026   |
+| 1     | Content model                   | Done        | 28/11/2026   |
+| 2     | Core pages                      | Done        | 28/11/2026   |
+| 3     | Categories and tags             | Done        | 28/11/2026   |
+| 4     | Design and usability            | Done        | 28/11/2026   |
+| 5     | SEO                             | Done        | 28/11/2026   |
+| 6     | Quality checks                  | In progress |              |
+| 7     | Cloudflare Pages hosting        | Not started |              |
+| 8     | After launch                    | Not started |              |
+| 9     | Tool reviews and skill practice | In progress |              |
 
 ## Phase 0: Project setup
 
@@ -146,16 +146,16 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Progress log
 
-| Date       | Phase    | What was done                                                                                                       | Next step                                           | Blockers |
-| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------- |
-| 2026-11-28 | Planning | Plan created                                                                                                        | Start Phase 0                                       | None     |
-| 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                                                                | Commit and push                                     | None     |
-| 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build                                            | Start Phase 2                                       | None     |
-| 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden                                                 | Start Phase 3                                       | None     |
-| 2026-11-28 | 3        | Category and tag pages and links added                                                                              | Start Phase 4                                       | None     |
-| 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px           | Start Phase 5                                       | None     |
-| 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname | Start Phase 6 and replace placeholder at deployment | None     |
-| 2026-11-28 | 5        | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview             | Start Phase 6                                       | None     |
-| 2026-11-28 | 6        | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview         | Continue quality checks                             | None     |
+| Date       | Phase    | What was done                                                                                                                                      | Next step                                           | Blockers                        |
+| ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------- |
+| 2026-11-28 | Planning | Plan created                                                                                                                                       | Start Phase 0                                       | None                            |
+| 2026-11-28 | 0        | Astro project set up; build, dev and preview checked                                                                                               | Commit and push                                     | None                            |
+| 2026-11-28 | 1        | Content schema, template and samples added; invalid metadata fails build                                                                           | Start Phase 2                                       | None                            |
+| 2026-11-28 | 2        | Layout, homepage, article, 404 and About pages added; drafts hidden                                                                                | Start Phase 3                                       | None                            |
+| 2026-11-28 | 3        | Category and tag pages and links added                                                                                                             | Start Phase 4                                       | None                            |
+| 2026-11-28 | 4        | Styled shared layout and lists, added favicon, verified build and keyboard navigation at 320px and 1280px                                          | Start Phase 5                                       | None                            |
+| 2026-11-28 | 5        | Verified metadata on 11 pages, RSS, sitemap, and thin-tag exclusions using the reserved techgalley.example hostname                                | Start Phase 6 and replace placeholder at deployment | None                            |
+| 2026-11-28 | 5        | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview                                            | Start Phase 6                                       | None                            |
+| 2026-11-28 | 6        | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview                                        | Continue quality checks                             | None                            |
 | 2026-11-29 | 6        | Replaced the starter README, fixed the featured Computing URL and skip-link targets; production preview routes and 54-page internal-link scan pass | Run Lighthouse                                      | Lighthouse CLI is not installed |
-| 2026-11-29 | 9        | Added the Meta prompt, review tracker, and growth roadmap. Checked Markdown links, built the site, and checked existing routes in preview. | Pilot a review with a tool the author uses | None |
+| 2026-11-29 | 9        | Added the Meta prompt, review tracker, and growth roadmap. Checked Markdown links, built the site, and checked existing routes in preview.         | Pilot a review with a tool the author uses          | None                            |

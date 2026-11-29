@@ -104,9 +104,9 @@
   --radius-card: 8px;
   --radius-media: 8px;
   --radius-button: 999px;
-  --icon-rounded-triangle: url("https://www.engadget.com/img/rounded-triangle-icon-right.svg");
-  --icon-rounded-triangle-down: url("https://www.engadget.com/img/rounded-triangle-icon-down.svg");
-  --icon-comment-bubble: url("https://www.engadget.com/img/comment-icon-outline.svg");
+  --icon-rounded-triangle: url("/techgalley-chevron-right.svg");
+  --icon-rounded-triangle-down: url("/techgalley-chevron-down.svg");
+  --icon-comment-bubble: url("/techgalley-comment.svg");
   --size-icon-nav: 1.4rem;
   --line-weight-icon-menu: 2px;
   --size-logo-main: 13.5rem;
