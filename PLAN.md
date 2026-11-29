@@ -141,6 +141,15 @@ Dashboard labels can change, so follow the closest match.
 
 **Done when:** the sitemap is accepted and analytics shows visits.
 
+## Phase 9: Tool reviews and skill practice
+
+- Keep a reusable [Meta research prompt](docs/tool-reviews/meta-prompt.md), a [review tracker](docs/tool-reviews/README.md), and a [growth roadmap](docs/tool-reviews/roadmap.md) in the repository.
+- Pilot the workflow with three tools the author already uses. Each review includes a verified source, a hands-on example, a reader exercise, and the author's verdict.
+- Agree on the content fields and URLs with the author before building a static Tools section with a browsable index and individual review pages.
+- Verify that approved reviews appear in the Tools index and sitemap, and that drafts are absent from both and have no public page.
+
+**Done when:** readers can find three approved reviews and follow a practice exercise in each. Drafts are excluded from the public site build.
+
 ---
 
 ## Publishing checklist (every article)

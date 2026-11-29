@@ -34,6 +34,13 @@ The production build is written to `dist/`. Preview it locally before publishing
 
 Articles require a title, date, summary, source URL, and category. Tags are optional and use lowercase, hyphenated values. See `src/content.config.ts` for the authoritative schema.
 
+## Tool reviews
+
+> [!TIP]
+> Reviewing a tool you use? Start with the [Meta research prompt](docs/tool-reviews/meta-prompt.md), then log the review in the [tool review tracker](docs/tool-reviews/README.md).
+
+The [growth roadmap](docs/tool-reviews/roadmap.md) covers the first reviews, how to work on them with Codex, and when to build a public Tools section.
+
 ## Publishing
 
 The site is hosted on Cloudflare Pages and connected to GitHub. The production site updates from pushes to the configured production branch. Check the Cloudflare project settings for the current build command and output directory.

@@ -24,6 +24,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 6     | Quality checks           | In progress |              |
 | 7     | Cloudflare Pages hosting | Not started |              |
 | 8     | After launch             | Not started |              |
+| 9     | Tool reviews and skill practice | In progress |       |
 
 ## Phase 0: Project setup
 
@@ -132,6 +133,15 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 **Done when:** the sitemap is accepted and analytics shows visits.
 
+## Phase 9: Tool reviews and skill practice
+
+- [x] Add the reusable Meta prompt, review tracker, and growth roadmap. Link them from the README.
+- [ ] Test the workflow with three tools the author already uses and approve the reviews.
+- [ ] Agree on the content fields and URLs, then build the public Tools section.
+- [ ] Verify that approved reviews appear in the Tools index and sitemap and that drafts have no public page.
+
+**Done when:** readers can find three approved reviews and follow a practice exercise in each. Drafts are excluded from the public site build.
+
 ---
 
 ## Progress log
@@ -148,3 +158,4 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 | 2026-11-28 | 5        | Recorded the production Workers subdomain in README.md and verified the generated URLs in local preview             | Start Phase 6                                       | None     |
 | 2026-11-28 | 6        | Corrected two article categories, built 53 pages, and checked the affected articles and listings in preview         | Continue quality checks                             | None     |
 | 2026-11-29 | 6        | Replaced the starter README, fixed the featured Computing URL and skip-link targets; production preview routes and 54-page internal-link scan pass | Run Lighthouse                                      | Lighthouse CLI is not installed |
+| 2026-11-29 | 9        | Added the Meta prompt, review tracker, and growth roadmap. Checked Markdown links, built the site, and checked existing routes in preview. | Pilot a review with a tool the author uses | None |
