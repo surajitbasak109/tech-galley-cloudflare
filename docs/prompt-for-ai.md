@@ -12,7 +12,9 @@
   - evs-transportation,
 - tags in kebab case
 - image generation prompt for Google Gemini
+- image file name
 - image alternative text
 
 Article:
 [Article text]
+[Source Link]
