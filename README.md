@@ -43,7 +43,7 @@ The [growth roadmap](docs/tool-reviews/roadmap.md) covers the first reviews, how
 
 Save Markdown reviews as `src/content/reviews/<tool-slug>.md` using the [review template](docs/tool-reviews/review-template.md). The Astro build validates `title`, `date` (quoted `YYYY-MM-DD`, when sources were checked), `summary`, `source` (HTTP or HTTPS), and one `category` from the [review categories](src/content/reviews/categories.ts). `tags` default to an empty list and `draft` defaults to `true`. The [metadata prompt](docs/tool-reviews/metadata-prompt.md) generates this frontmatter.
 
-Set `image` to use a custom cover in the Tools list and on the review page. Add `imageAlt` and an optional `imageCaption` for the detail page. `geminiPrompt` is for editors. Omit `image` to use the bundled default cover. Put local files for `/media/images/…` under `public/media/images/` and check that the artwork loads in preview.
+Set `image` to use a custom cover in the Tools list and on the review page. Add `imageAlt` and an optional `imageCaption` for the detail page. `geminiPrompt` is for editors. Omit `image` to use the default cover stored in R2. Keep local originals in the ignored `media/` directory, upload the corresponding object to local and remote R2 under `images/`, and check that `/media/images/…` loads in preview. Site icons and the default cover also use R2; their existing URLs are preserved by server endpoints.
 
 Approve the review before setting `draft: false`. Run `pnpm run build` and `pnpm run preview`, then open `/tools/` to check the category and tag filters and follow the link to `/tools/<slug>/`. Drafts are excluded from both routes and the sitemap. The RSS feed contains news articles.
 

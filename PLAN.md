@@ -183,7 +183,7 @@ Dashboard labels can change, so follow the closest match.
   - Give long reviews a readable article layout and link directly to their sections and practice exercise using the Markdown headings.
   - Give comparison tables a clear educational reading hierarchy and allow horizontal scrolling on narrow screens.
   - Style review code blocks for comfortable reading and add a keyboard accessible copy control to every block.
-  - Show a custom cover when `image` is present and the bundled default otherwise. Use the same selection on the list and detail pages. Show a custom cover's alt text and optional caption on the detail page.
+  - Show a custom cover when `image` is present and the R2-hosted default otherwise. Use the same selection on the list and detail pages. Show a custom cover's alt text and optional caption on the detail page.
   - Support an optional author rating from 1 to 5 and show it with five active/inactive stars near the top of each review and in review cards.
   - Confirm how to capture tool type before adding dedicated browsing or display for that field.
 - Verify the release.

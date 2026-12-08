@@ -32,5 +32,14 @@ pnpm-debug.log*
 # local originals for R2 uploads
 /media/
 
+# Images live in R2; originals are kept under ignored /media/.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.avif
+*.svg
+
 # hidden vscode directory
 /.vscode/
