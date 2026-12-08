@@ -21,7 +21,20 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { article } = Astro.props;
 const { title, summary, date, source, category, tags, image, imageAlt } =
   article.data;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
+const sections: { heading: (typeof headings)[number]; children: typeof headings }[] = [];
+let currentSection: (typeof sections)[number] | undefined;
+for (const heading of headings) {
+  if (heading.depth === 1) {
+    currentSection = undefined;
+  } else if (heading.depth === 2) {
+    currentSection = { heading, children: [] };
+    sections.push(currentSection);
+  } else if (heading.depth === 3) {
+    if (currentSection) currentSection.children.push(heading);
+    else sections.push({ heading, children: [] });
+  }
+}
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
@@ -51,10 +64,10 @@ const displayDate = date.toLocaleDateString("en-GB", {
   />
   <main
     id="main-content"
-    class="[background:var(--color-surface-page)]! flex gap-[6.4rem] max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] overflow-hidden mx-auto"
+    class="[background:var(--color-surface-page)]! flex gap-[6.4rem] max-w-(--size-content-max-width-full) p-[var(--size-header-height)_var(--space-page-margin-x)_var(--space-page-margin-y)] mx-auto"
     data-post-type="article"
   >
-    <div class="w-full max-w-(--size-content-max-width-narrow) mt-[2.4rem]">
+    <div class="w-full min-w-0 mt-[2.4rem]">
       <article class="relative mb-[2.4rem] max-w-none">
         <ul class="flex flex-wrap items-center mt-[.8rem]">
           <li class="inline-flex items-center after:[content:''] after:[background:0_0] after:m-0 after:[font-size:inherit] after:w-[.6rem] after:h-[.6rem] after:[mask:var(--icon-rounded-triangle)_center/contain_no-repeat] after:[-webkit-mask:var(--icon-rounded-triangle)_center/contain_no-repeat] after:bg-(--color-icon-muted) after:my-0 after:mx-[.8rem]">
@@ -67,7 +80,7 @@ const displayDate = date.toLocaleDateString("en-GB", {
             </a>
           </li>
         </ul>
-        <h1 class="text-[4.8rem] leading-[1.2] mt-[1.6rem] mx-0 mb-[1.2rem] font-serif font-semibold">
+        <h1 class="max-w-full text-[clamp(3.2rem,5vw,4.8rem)] leading-[1.2] mt-[1.6rem] mx-0 mb-[1.2rem] font-serif font-semibold [overflow-wrap:anywhere]">
           {title}
         </h1>
         <p class="mt-[1.6rem] mx-0 mb-[2.4rem] text-[16px] leading-normal text-(--color-text-muted)">
@@ -127,13 +140,99 @@ const displayDate = date.toLocaleDateString("en-GB", {
           )}
         </div>
 
-        <div class="ml-[2.6rem] mr-[2.6rem] text-[1.8rem] leading-[1.6]">
+        <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-12">
+        {sections.length > 0 && (
+          <aside class="rounded-xl border border-(--color-border-default) bg-white p-4 sm:p-5 lg:sticky lg:top-[calc(var(--size-header-height)+2rem)] lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-var(--size-header-height)-4rem)] lg:overflow-y-auto">
+          <nav aria-labelledby="news-contents-title" class="news-contents">
+            <h2 id="news-contents-title" class="news-contents-title">In this article</h2>
+            <ul class="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-1">
+              {sections.map(({ heading, children }) => (
+                <li>
+                  <a class="news-contents-link" href={`#${heading.slug}`}>{heading.text}</a>
+                  {children.length > 0 && (
+                    <ul class="ml-3 border-l border-purple-200 pl-3">
+                      {children.map((child) => (
+                        <li><a class="news-contents-link news-contents-child" href={`#${child.slug}`}>{child.text}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+          </aside>
+        )}
+
+        <div class="news-content min-w-0 mx-[2.6rem] text-[1.8rem] leading-[1.6] lg:col-start-1 lg:row-start-1">
           <Content />
           <p>
             <a href={withTechGalleySource(source)}>Read the original source</a>
           </p>
         </div>
+        </div>
       </article>
     </div>
   </main>
 </BaseLayout>
+
+<style>
+  .news-contents .news-contents-title {
+    margin: 0 0 0.8rem;
+    color: var(--color-ink);
+    font: 600 1.6rem/1.4 Inter, system-ui, sans-serif;
+  }
+
+  .news-contents-link {
+    display: flex;
+    min-height: 4.4rem;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    color: var(--color-ink);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .news-contents-link:hover { background: var(--color-purple-100); color: var(--color-purple-400); text-decoration: underline; }
+  .news-contents-child { color: var(--color-muted); font-size: 1.4rem; font-weight: 400; }
+  .news-content :global(:is(h2, h3)[id]) { scroll-margin-top: calc(var(--size-header-height) + 2rem); }
+
+  .news-content :global(p + p) {
+    margin-top: 1.6rem;
+  }
+
+  .news-content :global(blockquote) {
+    margin: 3.2rem 0;
+    padding: 2rem clamp(1.8rem, 4vw, 3rem) 2.4rem;
+    border-inline-start: 4px solid var(--color-purple-400);
+    background: linear-gradient(115deg, var(--color-purple-100), #fffaf7);
+  }
+
+  .news-content :global(blockquote)::before {
+    content: "“";
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.2rem;
+    color: var(--color-purple-400);
+    font-family: Georgia, serif;
+    font-size: 3.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .news-content :global(figure) {
+    margin: 3.2rem 0;
+  }
+
+  .news-content :global(figure img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-media);
+  }
+
+</style>

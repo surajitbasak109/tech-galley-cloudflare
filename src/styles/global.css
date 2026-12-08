@@ -1,5 +1,134 @@
 @import "tailwindcss";
 
+/* Editorial lists retain native markers and numbering for accessible reading. */
+:is(.news-content, .review-prose) :is(ul, ol) {
+  margin-block: 1.4rem 2rem;
+  padding-inline-start: 2.6rem;
+}
+
+:is(.news-content, .review-prose) ul {
+  list-style-type: disc;
+}
+
+:is(.news-content, .review-prose) ul ul {
+  list-style-type: circle;
+}
+
+:is(.news-content, .review-prose) ul ul ul {
+  list-style-type: square;
+}
+
+:is(.news-content, .review-prose) ol {
+  list-style-type: decimal;
+}
+
+:is(.news-content, .review-prose) li {
+  padding-inline-start: 0.4rem;
+}
+
+:is(.news-content, .review-prose) li + li {
+  margin-block-start: 0.65rem;
+}
+
+:is(.news-content, .review-prose) li::marker {
+  color: var(--color-purple-400);
+  font-weight: 700;
+}
+
+:is(.news-content, .review-prose) li > :is(ul, ol) {
+  margin-block: 0.65rem;
+}
+
+/* Editorial captions share a small, distinctive TechGalley signature. */
+:is(.news-content, .review-prose, .review-hero-cover) figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: 1rem;
+  padding: 1rem 1.4rem;
+  border-block-start: 3px solid var(--color-purple-400);
+  background: linear-gradient(105deg, var(--color-purple-100), #fffaf7);
+  color: #51485a;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+:is(.news-content, .review-prose, .review-hero-cover) figcaption::before {
+  content: "FIGURE";
+  color: var(--color-purple-400);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+:is(.news-content, .review-prose) pre {
+  max-width: 100%;
+  margin-block: 1.8rem;
+  padding: 1.8rem 2rem;
+  overflow: auto;
+  border: 1px solid #484359;
+  border-radius: 0.9rem;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+:is(.news-content, .review-prose) pre code {
+  display: block;
+  min-width: max-content;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.code-frame {
+  max-width: 100%;
+  margin-block: 1.8rem;
+  overflow: hidden;
+  border: 1px solid #484359;
+  border-radius: 0.9rem;
+  background: #24292e;
+  box-shadow: 0 8px 24px rgb(23 27 32 / 0.12);
+}
+
+.code-frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.8rem;
+  padding: 0.6rem 1.2rem 0.6rem 1.6rem;
+  border-bottom: 1px solid #484359;
+  background: #191720;
+}
+
+.code-frame-language {
+  color: #e0ccff;
+  font: 700 1.2rem/1.4 var(--font-sans);
+  letter-spacing: 0.1em;
+}
+
+.code-frame-copy {
+  min-height: 3.6rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid #8c76a5;
+  border-radius: 0.6rem;
+  background: #292334;
+  color: #fff;
+  font: 600 1.3rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+
+.code-frame-copy:hover { background: #453454; }
+.code-frame-copy:focus-visible { outline: 3px solid #d9c1ff; outline-offset: 2px; }
+.code-frame-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+:is(.news-content, .review-prose) .code-frame pre { margin: 0; border: 0; border-radius: 0; }
+
+@media (max-width: 640px) {
+  :is(.news-content, .review-prose) pre { padding: 1.5rem; font-size: 1.4rem; }
+}
+
 @theme {
   /* Fonts */
   --font-sans: "Source Sans 3", system-ui, sans-serif;

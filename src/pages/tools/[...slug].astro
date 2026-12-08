@@ -33,7 +33,19 @@ const {
 } = review.data;
 const { Content, headings } = await render(review);
 const markdown = `# ${title}\n\n${summary}\n\n${review.body}`;
-const sections = headings.filter(({ depth }) => depth === 2);
+const sections: { heading: (typeof headings)[number]; children: typeof headings }[] = [];
+let currentSection: (typeof sections)[number] | undefined;
+for (const heading of headings) {
+  if (heading.depth === 1) {
+    currentSection = undefined;
+  } else if (heading.depth === 2) {
+    currentSection = { heading, children: [] };
+    sections.push(currentSection);
+  } else if (heading.depth === 3) {
+    if (currentSection) currentSection.children.push(heading);
+    else sections.push({ heading, children: [] });
+  }
+}
 const exercise = headings.find(
   ({ slug }) => slug === "practice-exercise" || slug === "how-it-can-help-me",
 );
@@ -125,14 +137,28 @@ const dateLabel = new Intl.DateTimeFormat("en-GB", {
                 In this review
               </h2>
               <ul class="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-1">
-                {sections.map(({ slug, text }) => (
+                {sections.map(({ heading, children }) => (
                   <li>
                     <a
-                      class="contents-link flex min-h-[4.4rem] items-center rounded-md px-2 text-[1.45rem] leading-snug text-muted decoration-purple-400 hover:bg-purple-100 hover:text-purple-400"
-                      href={`#${slug}`}
+                      class="contents-link flex min-h-[4.4rem] items-center rounded-md px-2 text-[1.45rem] leading-snug font-semibold text-ink decoration-purple-400 hover:bg-purple-100 hover:text-purple-400"
+                      href={`#${heading.slug}`}
                     >
-                      {text}
+                      {heading.text}
                     </a>
+                    {children.length > 0 && (
+                      <ul class="ml-3 border-l border-purple-200 pl-3">
+                        {children.map((child) => (
+                          <li>
+                            <a
+                              class="contents-link flex min-h-[4.4rem] items-center rounded-md px-2 text-[1.4rem] leading-snug text-muted decoration-purple-400 hover:bg-purple-100 hover:text-purple-400"
+                              href={`#${child.slug}`}
+                            >
+                              {child.text}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -204,29 +230,19 @@ const dateLabel = new Intl.DateTimeFormat("en-GB", {
     font-weight: 600;
   }
 
-  .review-prose :global(p),
-  .review-prose :global(ul),
-  .review-prose :global(ol) {
+  .review-prose :global(p) {
     margin-block: 0 1.4rem;
   }
 
-  .review-prose :global(li + li) {
-    margin-block-start: 0.65rem;
+  .review-prose :global(figure) {
+    margin-block: 2.4rem;
   }
 
-  .review-prose :global(ul),
-  .review-prose :global(ol) {
-    padding-inline-start: 2.6rem;
-  }
-
-  .review-prose :global(ul) {
-    list-style: disc;
-  }
-  .review-prose :global(ol) {
-    list-style: decimal;
-  }
-  .review-prose :global(li::marker) {
-    color: var(--color-purple-400);
+  .review-prose :global(figure img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-media);
   }
 
   .review-prose :global(blockquote) {
@@ -300,32 +316,6 @@ const dateLabel = new Intl.DateTimeFormat("en-GB", {
     font-weight: 650;
   }
 
-  .review-prose :global(pre) {
-    position: relative;
-    margin-block: 1.8rem;
-    padding: 1.8rem 2rem;
-    overflow: auto;
-    border: 1px solid #343b43;
-    border-radius: 1rem;
-    background: #171b20;
-    color: #f1f5f9;
-    box-shadow: 0 8px 24px rgb(23 27 32 / .12);
-    font-size: 1.55rem;
-    line-height: 1.7;
-    tab-size: 2;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .review-prose :global(pre code) {
-    display: block;
-    min-width: max-content;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    font-size: inherit;
-    line-height: inherit;
-  }
-
   .review-prose :global(:not(pre) > code) {
     border-radius: .35rem;
     background: var(--color-purple-100);
@@ -334,68 +324,4 @@ const dateLabel = new Intl.DateTimeFormat("en-GB", {
     font-size: .9em;
   }
 
-  .review-prose :global(pre[data-copy-ready]) {
-    padding-top: 4.8rem;
-  }
-
-  .review-prose :global(.code-copy-button) {
-    position: absolute;
-    inset-block-start: .8rem;
-    inset-inline-end: .8rem;
-    display: inline-flex;
-    min-height: 3.6rem;
-    align-items: center;
-    gap: .6rem;
-    border: 1px solid #58616d;
-    border-radius: .65rem;
-    background: #252b32;
-    padding: .5rem 1rem;
-    color: #f8fafc;
-    font: 550 1.25rem/1 Inter, system-ui, sans-serif;
-    cursor: pointer;
-  }
-
-  .review-prose :global(.code-copy-button:hover) {
-    border-color: #a78bfa;
-    background: #34303f;
-  }
-
-  .review-prose :global(.code-copy-button:focus-visible) {
-    outline: 3px solid #c4b5fd;
-    outline-offset: 2px;
-  }
-
-  @media (max-width: 640px) {
-    .review-prose :global(pre) {
-      padding: 1.5rem;
-      font-size: 1.4rem;
-    }
-    .review-prose :global(pre[data-copy-ready]) {
-      padding-top: 4.5rem;
-    }
-  }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>(".review-prose pre").forEach((block) => {
-    if (block.dataset.copyReady) return;
-    block.dataset.copyReady = "true";
-    const button = document.createElement("button");
-    button.className = "code-copy-button";
-    button.type = "button";
-    button.textContent = "Copy code";
-    button.setAttribute("aria-label", "Copy code block to clipboard");
-    button.addEventListener("click", async () => {
-      const code = block.querySelector("code")?.innerText ?? block.innerText.replace(button.innerText, "").trim();
-      try {
-        await navigator.clipboard.writeText(code);
-        button.textContent = "Copied";
-        window.setTimeout(() => { button.textContent = "Copy code"; }, 1800);
-      } catch {
-        button.textContent = "Copy unavailable";
-        window.setTimeout(() => { button.textContent = "Copy code"; }, 2200);
-      }
-    });
-    block.append(button);
-  });
-</script>
