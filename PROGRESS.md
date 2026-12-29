@@ -150,6 +150,8 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 ## Phase 8: After launch
 
+- [x] Add the supplied Google Tag Manager snippet to the shared layout.
+- [ ] Verify Google analytics receives visits after deployment and container configuration.
 - [ ] Verify the site in Google Search Console and submit the sitemap
 - [ ] Do the same in Bing Webmaster Tools
 - [ ] Turn on Cloudflare Web Analytics
@@ -221,6 +223,7 @@ Status values: `Not started`, `In progress`, `Done`, `Blocked`
 
 | Date       | Phase     | What was done                                                                                                                                                                                                                        | Next step                                                                        | Blockers                                                                       |
 | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| 2026-12-29 | 8 | Added the supplied Google Tag Manager snippet; build passed and preview homepage includes it. | Verify container configuration and visits after deployment | Deployment and visit data pending |
 | 2026-12-08 | 8         | Added the supplied Cloudflare Web Analytics beacon to the shared layout; the build passed and sampled pages include one beacon.                                                                                                      | Verify analytics after authorized deployment                                     | Live deployment and visit data pending                                         |
 | 2026-12-08 | 8 | Added Google and Bing site verification tags; build and homepage metadata checked. | Deploy and verify ownership in both webmaster tools | Deployment pending |
 | 2026-12-08 | 7         | Moved editorial images and existing site graphics to local and remote R2, preserved existing asset URLs, and checked the build and local media responses.                                                                            | Verify media URLs after authorized deployment                                    | Remote production URLs await deployment                                        |
